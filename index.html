@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anubhav — UI Designer &amp; Creative Developer</title>
+  <meta name="description" content="Portfolio of Anubhav, an independent designer and developer based in India, making websites and products for music, fashion and city culture.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0b0d'/%3E%3Cpath d='M12 50V14h8l16 22V14h8v36h-8L20 28v22z' fill='%23ff2e1f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/flagship.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.body || !document.body.classList.contains('is-ready')) {
+        var l = document.getElementById('loader');
+        if (l && l.parentNode) l.parentNode.removeChild(l);
+        document.documentElement.classList.remove('js');
+        if (document.body) document.body.classList.add('is-ready');
+      }
+    }, 4500);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to selected work</a>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__top">
+      <span class="loader__mark">A<span>/</span>B</span>
+      <span class="loader__meta">Portfolio — 2026/27</span>
+    </div>
+    <div class="loader__mid">
+      <span class="loader__word">LOADING<br>THE <em>GOOD</em> STUFF</span>
+      <span class="loader__pct" id="loaderPct">000</span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- Atmosphere layers -->
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="fluid" aria-hidden="true"></canvas>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot" id="cursorDot"></div>
+    <div class="cursor__ring" id="cursorRing"><span class="cursor__label" id="cursorLabel"></span></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-head" id="siteHead">
+    <a href="#top" class="brand" aria-label="Anubhav — back to top" data-cursor="link">
+      <span class="brand__mark">A<span>/</span>B</span>
+      <span class="brand__meta">Independent designer<br>&amp; developer</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#work" data-cursor="link">Work</a>
+      <a href="#about" data-cursor="link">About</a>
+      <a href="#services" data-cursor="link">Services</a>
+      <a href="#contact" data-cursor="link">Contact</a>
+    </nav>
+    <a class="head-cta" href="#contact" data-cursor="link">Open for projects <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+  <div class="progress-top" aria-hidden="true"><span id="progressTop"></span></div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="#work"><span>01</span> Work</a>
+      <a href="#manifesto"><span>02</span> Manifesto</a>
+      <a href="#services"><span>03</span> Services</a>
+      <a href="#about"><span>04</span> About</a>
+      <a href="#contact"><span>05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="mailto:hello@anubhav.studio">hello@anubhav.studio</a>
+      <span>India — <span id="clockMobile">00:00</span> IST</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__spot" aria-hidden="true"></div>
+        <div class="hero__disc"></div>
+        <div class="hero__ghost">26</div>
+        <div class="hero__coords">28.6139° N — 77.2090° E</div>
+      </div>
+
+      <div class="hero__meta container">
+        <span>Independent UI designer &amp; creative developer</span>
+        <span class="hero__meta-mid">Portfolio — 2026</span>
+        <span>India — Est. 2018</span>
+      </div>
+
+      <div class="hero__main container">
+        <div class="hero__name-wrap">
+          <p class="hero__eyebrow"><span class="tag">Available for select projects</span><span class="hero__eyebrow-txt">Design / Motion / Code</span></p>
+          <h1 class="hero__name" id="heroTitle" aria-label="Anubhav">
+            <span class="name-line"><span class="name-inner">ANU</span></span>
+            <span class="name-line name-line--red"><span class="name-inner">BHAV<sup>®</sup></span></span>
+          </h1>
+        </div>
+
+        <aside class="hero__poster" id="heroPoster" aria-label="Featured project preview: Nightshift">
+          <div class="hero-poster__inner" id="heroPosterInner">
+            <div class="hero-poster__top"><span>Featured — 2026</span><span>Nightshift</span></div>
+            <p class="hero-poster__kicker">Live in Berlin</p>
+            <p class="hero-poster__title">Find the <em>room,</em><br>not the line.</p>
+            <svg class="hero-poster__route" viewBox="0 0 260 78" aria-hidden="true">
+              <path d="M-6 22 H52 L92 58 H190 L226 26 H270" fill="none" stroke="rgba(233,228,216,.14)" stroke-width="1"/>
+              <path d="M12 62 H60 L108 24 H236 L266 42" fill="none" stroke="#ff2e1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M136 -4 V36 L176 74 V90" fill="none" stroke="rgba(233,228,216,.14)" stroke-width="1"/>
+              <circle cx="12" cy="62" r="4.5" fill="#ff2e1f"/>
+              <circle cx="108" cy="24" r="3.5" fill="#e9e4d8"/>
+              <circle cx="236" cy="24" r="5" fill="#0b0b0d" stroke="#ff2e1f" stroke-width="2.5"/>
+              <text x="122" y="16" fill="rgba(233,228,216,.55)" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1.2">KREUZBERG — 12 MIN</text>
+            </svg>
+            <div class="hero-poster__event">
+              <span class="hero-poster__logo">://</span>
+              <div><strong>ABOUT BLANK</strong><small>Techno — Queer — 18+</small></div>
+              <div class="hero-poster__time"><strong>23:00</strong><small>Open</small></div>
+            </div>
+            <div class="hero-poster__event">
+              <span class="hero-poster__logo hero-poster__logo--out">O</span>
+              <div><strong>OXI</strong><small>House — Open air</small></div>
+              <div class="hero-poster__time"><strong>00:30</strong><small>Open</small></div>
+            </div>
+            <div class="hero-poster__foot"><span>UI / UX / Motion</span><span>View case ↗</span></div>
+          </div>
+          <span class="hero-poster__caption">Fig. 01 — Nightshift / Nightlife app</span>
+        </aside>
+
+        <div class="hero__bottom">
+          <p class="hero__lead">I design and build websites and products for music, fashion and city culture — the kind people <em>actually remember</em>.</p>
+          <div class="hero__actions">
+            <a href="#work" class="btn btn--red" data-cursor="link"><span>See my work</span><span class="btn__arrow">↓</span></a>
+            <a href="mailto:hello@anubhav.studio" class="link-line" data-cursor="link">hello@anubhav.studio ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__foot container">
+        <span>©2026 — Anubhav Studio</span>
+        <span class="hero__foot-mid">28.6139° N / 77.2090° E</span>
+        <span class="clock">IST <time id="clock">00:00:00</time></span>
+        <a href="#work" class="hero__scroll" data-cursor="link">Scroll to explore <span>↓</span></a>
+      </div>
+    </section>
+
+    <!-- ============ RED BAND ============ -->
+    <div class="band" aria-hidden="true">
+      <div class="band__shift" data-band-shift>
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>UI Design <i>✦</i></span><span>Creative Development <i>✦</i></span><span>Motion <i>✦</i></span><span>Art Direction <i>✦</i></span>
+            <span>UI Design <i>✦</i></span><span>Creative Development <i>✦</i></span><span>Motion <i>✦</i></span><span>Art Direction <i>✦</i></span>
+          </div>
+          <div class="marquee-group">
+            <span>UI Design <i>✦</i></span><span>Creative Development <i>✦</i></span><span>Motion <i>✦</i></span><span>Art Direction <i>✦</i></span>
+            <span>UI Design <i>✦</i></span><span>Creative Development <i>✦</i></span><span>Motion <i>✦</i></span><span>Art Direction <i>✦</i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <header class="work__head container" data-reveal>
+        <div class="work__head-l">
+          <span class="eyebrow">(01) — Selected work / 2024–26</span>
+          <h2 class="work__title" id="workTitle">Recent <em>heat</em></h2>
+        </div>
+        <div class="work__head-r">
+          <p class="work__note">Three projects I keep coming back to, and you can play with each one right here on the page. Plus four older pieces from the archive that still hold up.</p>
+          <ol class="work__index">
+            <li><a href="#project-hypergrid" data-cursor="link"><span>01</span><b>HYPERGRID</b><i>Visual identity</i><em>↘</em></a></li>
+            <li><a href="#project-vektor" data-cursor="link"><span>02</span><b>VEKTOR</b><i>Motion / Urban</i><em>↘</em></a></li>
+            <li><a href="#project-unsupervised" data-cursor="link"><span>03</span><b>UNSUPERVISED</b><i>Made by the machine</i><em>↘</em></a></li>
+          </ol>
+        </div>
+      </header>
+
+      <!-- ============================================================
+           FLAGSHIP 01 — HYPERGRID (visual identity, live plates)
+           ============================================================ -->
+      <article class="flagship flagship--hg" id="project-hypergrid" data-project="hypergrid" aria-labelledby="hgTitle">
+        <header class="flagship__head container">
+          <div class="flagship__lead">
+            <div class="flagship__kicker">
+              <span class="flagship__num">01</span>
+              <span class="flagship__cat">Visual identity &amp; design system</span>
+              <span class="flagship__dot"></span>
+              <span>2026</span>
+            </div>
+            <h3 class="flagship__title" id="hgTitle" data-reveal>HYPERGRID<span class="flagship__mark">®</span></h3>
+            <p class="flagship__sub" data-reveal style="--d:80ms">A museum for the digitally unnatural.</p>
+          </div>
+          <div class="flagship__aside" data-reveal style="--d:140ms">
+            <p class="flagship__desc">A complete identity for a made-up institute of digital culture in Berlin: posters, a night programme, wayfinding and a 96-page brand book, all held together by one stubborn grid and five colours.</p>
+            <div class="flagship__actions">
+              <button class="btn btn--red" type="button" data-project-open="hypergrid" data-cursor="view"><span>Open case study</span><span class="btn__arrow">↗</span></button>
+              <span class="flagship__hint">Four plates below. Move your cursor and switch between them.</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="flagship__body container">
+          <div class="hg-stage" data-hg-stage>
+            <div class="hg-stage__glow" aria-hidden="true"></div>
+
+            <!-- PLATE 01 — MANIFESTO -->
+            <article class="hg-board hg-board--b1 is-active" data-hg-board="0" aria-label="Hypergrid plate 01 — Manifesto poster">
+              <div class="hg-board__grid" aria-hidden="true"></div>
+              <div class="hg-b1-orb" data-depth="0.5" aria-hidden="true"><i></i></div>
+              <div class="hg-b1-bar" data-depth="0.32" aria-hidden="true"></div>
+              <div class="hg-row hg-row--top hg-mono" data-depth="0.14">
+                <span>HYPERGRID®</span><span>Institut für digitale Kultur</span><span>Berlin — 52.5200°N</span>
+              </div>
+              <div class="hg-b1-type" data-depth="0.34" aria-hidden="true">
+                <span class="hg-b1-hyper">HYPER</span>
+                <span class="hg-b1-grid">GRID<sup>®</sup></span>
+              </div>
+              <p class="hg-b1-tag" data-depth="0.52">
+                <span>HG—01 / MANIFESTO</span>
+                <b>A MUSEUM<br>FOR THE</b>
+                <em>digitally<br>unnatural.</em>
+              </p>
+              <div class="hg-b1-marquee" data-depth="0.4" aria-hidden="true">
+                <div class="hg-b1-marquee__t">
+                  <span>GRID / BODY / SIGNAL / NOISE / GRID / BODY / SIGNAL / NOISE / GRID / BODY / SIGNAL / NOISE / </span>
+                  <span>GRID / BODY / SIGNAL / NOISE / GRID / BODY / SIGNAL / NOISE / GRID / BODY / SIGNAL / NOISE / </span>
+                </div>
+              </div>
+              <div class="hg-b1-side hg-mono" data-depth="0.24" aria-hidden="true">OPENING 14.03.2026 — HALLENSTRASSE 02 — BERLIN</div>
+              <div class="hg-row hg-row--bot hg-mono" data-depth="0.14">
+                <span>IDENTITY SYSTEM — V.01</span><span>PLATE 01 / 04</span><span>508 × 704 MM</span>
+              </div>
+              <i class="hg-crop hg-crop--tl" aria-hidden="true"></i><i class="hg-crop hg-crop--tr" aria-hidden="true"></i>
+              <i class="hg-crop hg-crop--bl" aria-hidden="true"></i><i class="hg-crop hg-crop--br" aria-hidden="true"></i>
+            </article>
+
+            <!-- PLATE 02 — AFTER DARK -->
+            <article class="hg-board hg-board--b2" data-hg-board="1" aria-label="Hypergrid plate 02 — After Dark night programme poster">
+              <div class="hg-b2-aurora" aria-hidden="true"></div>
+              <div class="hg-board__scan" aria-hidden="true"></div>
+              <div class="hg-row hg-row--top hg-mono" data-depth="0.14">
+                <span>HYPERGRID / NIGHT PROGRAM</span><span>FRI—SAT / 22:00—LATE</span><span>HALLE 02</span>
+              </div>
+              <div class="hg-b2-ghost hg-mono" aria-hidden="true">NACHT — NACHT — NACHT — NACHT</div>
+              <div class="hg-b2-ring" data-depth="0.5" aria-hidden="true"></div>
+              <div class="hg-b2-big" data-depth="0.34" aria-hidden="true">
+                <span class="hg-b2-after">AFTER</span>
+                <span class="hg-b2-dark">DARK</span>
+              </div>
+              <div class="hg-b2-chip" data-depth="0.56" aria-hidden="true">
+                <span>14—16</span><small>MAR<br>2026</small>
+              </div>
+              <p class="hg-b2-note hg-mono" data-depth="0.4">THREE NIGHTS OF SOUND, LIGHT &amp; BAD DECISIONS.<br>DOORS 22:00 — TICKETS FROM €24.</p>
+              <ul class="hg-b2-lineup" data-depth="0.28">
+                <li><span>22:00</span><b>NULL SECTOR</b><i>live A/V</i></li>
+                <li><span>23:30</span><b>KÖRPER &amp; SOHN</b><i>hybrid set</i></li>
+                <li><span>01:00</span><b>909 CHOIR</b><i>première</i></li>
+                <li><span>03:00</span><b>HYPERGRID DJS</b><i>until late</i></li>
+                <li class="hg-b2-lineup__cta"><span>TICKETS</span><b>€24 →</b></li>
+              </ul>
+              <div class="hg-row hg-row--bot hg-mono" data-depth="0.14">
+                <span>PLATE 02 / 04 — NIGHT PROGRAM</span><span>INK + SIGNAL + ACID</span><span>OFFSET / 2026</span>
+              </div>
+            </article>
+
+            <!-- PLATE 03 — WAYFINDING -->
+            <article class="hg-board hg-board--b3" data-hg-board="2" aria-label="Hypergrid plate 03 — Wayfinding poster">
+              <div class="hg-b3-rings" aria-hidden="true"></div>
+              <div class="hg-row hg-row--top hg-mono" data-depth="0.14">
+                <span>HYPERGRID / WAYFINDING</span><span>LEVEL 02 — GALLERY</span><span>1200 × 1800 MM</span>
+              </div>
+              <div class="hg-b3-num" data-depth="0.3" aria-hidden="true">02</div>
+              <svg class="hg-b3-arrow hg-b3-arrow--a" data-depth="0.46" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 50 H86 M54 16 L88 50 L54 84" fill="none" stroke="currentColor" stroke-width="15"/></svg>
+              <svg class="hg-b3-arrow hg-b3-arrow--b" data-depth="0.58" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 50 H86 M54 16 L88 50 L54 84" fill="none" stroke="currentColor" stroke-width="17"/></svg>
+              <svg class="hg-b3-arrow hg-b3-arrow--c" data-depth="0.4" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 V86 M16 54 L50 88 L84 54" fill="none" stroke="currentColor" stroke-width="13"/></svg>
+              <div class="hg-b3-list" data-depth="0.28">
+                <span><b>→</b> TANK / TERRACE / SHOP</span>
+                <span><b>↑</b> ROOF / CAFÉ</span>
+                <span><b>←</b> LIFT / WC</span>
+              </div>
+              <div class="hg-b3-tiles" data-depth="0.24" aria-hidden="true">
+                <span>H</span><span>Y</span><span>P</span><span>E</span><span>R</span><span class="on">G</span><span>R</span><span>I</span><span>D</span><span class="dot"></span>
+              </div>
+              <div class="hg-b3-badge" data-depth="0.52" aria-hidden="true"><b>YOU ARE HERE</b><span>HALLE 02 / FOYER</span><i>●</i></div>
+              <div class="hg-row hg-row--bot hg-mono" data-depth="0.14">
+                <span>WAYFINDING — PLATE 03 / 04</span><span>WWW.HYPERGRID.DE</span><span>SIGNAL / INK / ACID</span>
+              </div>
+            </article>
+
+            <!-- PLATE 04 — SYSTEM -->
+            <article class="hg-board hg-board--b4" data-hg-board="3" aria-label="Hypergrid plate 04 — Identity system board">
+              <div class="hg-board__grid" aria-hidden="true"></div>
+              <div class="hg-row hg-row--top hg-mono" data-depth="0.14">
+                <span>HYPERGRID® — IDENTITY SYSTEM</span><span>V.01 / 2026</span><span>BRAND BOOK — 96 PP</span>
+              </div>
+
+              <div class="hg-b4-logos" data-depth="0.3">
+                <div class="hg-b4-logo hg-b4-logo--mono"><span>H<i>/</i>G</span><small>MONOGRAM / 01</small></div>
+                <div class="hg-b4-logo hg-b4-logo--word"><span>HYPER<br>GRID<sup>®</sup></span><small>WORDMARK / 02</small></div>
+                <div class="hg-b4-logo hg-b4-logo--end"><i aria-hidden="true"></i><span>Institut für<br>digitale Kultur</span><small>ENDORSED / 03</small></div>
+              </div>
+
+              <div class="hg-b4-aa" data-depth="0.38" aria-hidden="true">
+                <span>Aa</span>
+                <div><b>TYPE HAS<br>A PULSE.</b><small>DISPLAY / 900</small></div>
+              </div>
+
+              <div class="hg-b4-strip" data-depth="0.3">
+                <div class="hg-b4-stamps" aria-hidden="true">
+                  <i>APPROVED<small>HG / 2026</small></i>
+                  <i class="hg-b4-stamps__b">SIGNAL<small>#FF2E1F</small></i>
+                </div>
+                <div class="hg-b4-scale" aria-hidden="true">
+                  <span><i style="--w:100%"></i><em>64</em></span>
+                  <span><i style="--w:64%"></i><em>40</em></span>
+                  <span><i style="--w:38%"></i><em>24</em></span>
+                  <span><i style="--w:20%"></i><em>12</em></span>
+                  <span><i style="--w:9%"></i><em>04</em></span>
+                </div>
+              </div>
+
+              <div class="hg-b4-colors" data-depth="0.46">
+                <span style="--c:#0a0b0d;--t:#e9e4d8"><b>INK</b><em>#0A0B0D</em></span>
+                <span style="--c:#e9e4d8;--t:#0a0b0d"><b>BONE</b><em>#E9E4D8</em></span>
+                <span style="--c:#ff2e1f;--t:#0a0b0d"><b>SIGNAL</b><em>#FF2E1F</em></span>
+                <span style="--c:#d8ff3e;--t:#0a0b0d"><b>ACID</b><em>#D8FF3E</em></span>
+                <span style="--c:#b8a6ff;--t:#0a0b0d"><b>LILAC</b><em>#B8A6FF</em></span>
+              </div>
+
+              <ul class="hg-b4-types" data-depth="0.34">
+                <li><span>DISPLAY</span><b>Big Shoulders Display — 900</b><i>Aa</i></li>
+                <li><span>BODY</span><b>Space Grotesk — 400 / 500 / 700</b><i>Aa</i></li>
+                <li><span>ACCENT</span><b>Instrument Serif — Italic</b><i>Aa</i></li>
+                <li><span>DATA</span><b>IBM Plex Mono — 500</b><i>Aa</i></li>
+              </ul>
+
+              <div class="hg-b4-specs" data-depth="0.28" aria-hidden="true">
+                <div class="hg-b4-grid12"><span>12 COL / GUTTER 24</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="hg-b4-curve">
+                  <span>EASE — EXPO.OUT</span>
+                  <svg viewBox="0 0 120 54"><path d="M2 52 C 30 52 26 4 118 2" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="118" cy="2" r="3.5" fill="currentColor"/><circle cx="2" cy="52" r="3.5" fill="currentColor"/></svg>
+                </div>
+              </div>
+
+              <div class="hg-row hg-row--bot hg-mono" data-depth="0.14">
+                <span>PLATE 04 / 04 — SYSTEM</span><span>GRID 12 COL — BASELINE 8 PT</span><span>BERLIN / INDIA</span>
+              </div>
+            </article>
+
+            <div class="hg-stage__frame hg-mono" aria-hidden="true">
+              <span class="hg-stage__live"><i></i> LIVE PLATE</span>
+              <span class="hg-stage__hint">MOVE CURSOR — LAYERS SHIFT</span>
+            </div>
+          </div>
+
+          <div class="hg-deck">
+            <div class="hg-tabs" role="tablist" aria-label="Hypergrid plates">
+              <button class="hg-tab is-active" type="button" role="tab" aria-selected="true" data-hg-go="0"><span>01</span> Manifesto</button>
+              <button class="hg-tab" type="button" role="tab" aria-selected="false" data-hg-go="1"><span>02</span> After Dark</button>
+              <button class="hg-tab" type="button" role="tab" aria-selected="false" data-hg-go="2"><span>03</span> Wayfinding</button>
+              <button class="hg-tab" type="button" role="tab" aria-selected="false" data-hg-go="3"><span>04</span> System</button>
+            </div>
+            <div class="hg-nav">
+              <span class="hg-count" aria-live="polite"><b id="hgIdx">01</b> / 04</span>
+              <button class="hg-arrow" id="hgPrev" type="button" aria-label="Previous plate" data-cursor="link">←</button>
+              <button class="hg-arrow" id="hgNext" type="button" aria-label="Next plate" data-cursor="link">→</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="flagship__foot container">
+          <div><span>Client</span><p>HYPERGRID — Institut für digitale Kultur, Berlin</p></div>
+          <div><span>Role</span><p>Identity, art direction, type system, wayfinding, front-end</p></div>
+          <div><span>Deliverables</span><p>3 poster series, 96-page brand book, 48 pictograms, motion kit</p></div>
+          <div><span>Result</span><p>Opening week footfall went up 41%, and the poster shop sold out twice.</p></div>
+        </footer>
+      </article>
+
+      
+    </section>
+
+      <!-- ============================================================
+           FLAGSHIP 02 — VEKTOR (motion + urban art, GSAP × Motion)
+           ============================================================ -->
+      <article class="flagship flagship--vk" id="project-vektor" data-project="vektor" aria-labelledby="vkTitle">
+        <div class="vk-ghost" aria-hidden="true">VEKTOR</div>
+        <div class="vk-float vk-float--a" aria-hidden="true"><div><span>48H</span><small>NON-STOP<br>MOTION</small></div></div>
+        <div class="vk-float vk-float--b" aria-hidden="true"><div><span>12—14.06</span><small>KREUZBERG / BERLIN</small></div></div>
+
+        <header class="flagship__head container">
+          <div class="flagship__lead">
+            <div class="flagship__kicker">
+              <span class="flagship__num">02</span>
+              <span class="flagship__cat">Motion design &amp; urban art</span>
+              <span class="flagship__dot"></span>
+              <span>2026</span>
+            </div>
+            <h3 class="flagship__title" id="vkTitle"><span class="vk-title__w">VEKTOR</span><span class="flagship__mark">///</span></h3>
+            <p class="flagship__sub">48 hours of motion &amp; street culture.</p>
+          </div>
+          <div class="flagship__aside">
+            <p class="flagship__desc">A campaign and a live motion wall for a fictional festival in Kreuzberg. Kinetic type, rolling routes and paint that never dries, driven by real GSAP timelines and Motion (Framer) springs. Click the wall to spray it, drag the stickers around, or scrub through the show yourself.</p>
+            <div class="flagship__actions">
+              <button class="btn btn--red" type="button" data-project-open="vektor" data-cursor="view"><span>Open case study</span><span class="btn__arrow">↗</span></button>
+              <span class="flagship__hint">Three acts, one looping wall. GSAP and Motion do the heavy lifting below.</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="flagship__body container">
+          <div class="vk-player is-paused" data-vk>
+            <div class="vk-wall" data-vk-wall data-cursor="spray" aria-label="Vektor live motion wall">
+              <div class="vk-wall__glow" aria-hidden="true"></div>
+              <div class="vk-wall__ghost" aria-hidden="true">VEKTOR</div>
+
+              <div class="vk-hud vk-hud--top hg-mono" aria-hidden="true">
+                <span class="vk-hud__live"><i></i> LIVE WALL</span>
+                <span>VEKTOR FESTIVAL / KREUZBERG</span>
+                <span data-vk-clock>00:00.0</span>
+              </div>
+
+              <!-- ACT I — TAG -->
+              <div class="vk-act vk-act--1" data-vk-act="0">
+                <svg class="vk-splat vk-splat--a" viewBox="0 0 300 260" aria-hidden="true">
+                  <path d="M150 8 C 176 6 190 30 214 30 C 238 28 262 44 258 70 C 256 92 284 104 286 132 C 288 156 262 166 258 188 C 252 214 224 226 198 216 C 176 208 166 240 140 246 C 112 252 100 224 76 218 C 50 212 22 204 20 174 C 18 148 44 138 42 112 C 40 86 14 74 24 48 C 34 22 64 30 86 20 C 104 12 124 8 150 8 Z"/>
+                  <circle cx="292" cy="64" r="11"/><circle cx="12" cy="232" r="8"/><circle cx="288" cy="236" r="6"/><circle cx="196" cy="256" r="7"/><circle cx="62" cy="12" r="5"/>
+                </svg>
+                <svg class="vk-splat vk-splat--b" viewBox="0 0 300 260" aria-hidden="true">
+                  <path d="M150 16 C 182 10 206 36 224 44 C 250 54 280 76 274 106 C 270 128 290 152 278 176 C 264 200 228 196 204 212 C 180 228 160 252 130 244 C 100 236 92 208 68 196 C 40 182 16 164 22 134 C 28 110 10 86 28 64 C 46 42 82 52 104 38 C 120 28 132 18 150 16 Z"/>
+                  <circle cx="290" cy="52" r="9"/><circle cx="18" cy="206" r="7"/>
+                </svg>
+                <div class="vk-tag">
+                  <span class="vk-tag__k">EST. 2019 — KREUZBERG / BERLIN / A FESTIVAL FOR THE RESTLESS</span>
+                  <span class="vk-tag__word" role="img" aria-label="VEKTOR">VEKTOR</span>
+                  <svg class="vk-tag__scribble" viewBox="0 0 700 70" aria-hidden="true"><path d="M8 44 C 96 6, 150 74, 238 36 S 392 4, 470 42 S 600 66, 690 22" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+                  <span class="vk-tag__sub">FESTIVAL OF MOTION<br>&amp; STREET CULTURE</span>
+                </div>
+                <div class="vk-stick vk-stick--date" data-vk-drag data-cursor="drag">
+                  <div class="vk-stick__in"><span>48H</span><small>NON-STOP<br>MOTION</small></div>
+                </div>
+                <div class="vk-stick vk-stick--star" data-vk-drag data-cursor="drag">
+                  <div class="vk-stick__in">
+                    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 L58 37 L93 28 L65 52 L90 79 L55 66 L46 97 L40 64 L7 75 L33 50 L10 21 L44 36 Z" fill="currentColor"/></svg>
+                    <small>DRAG ME</small>
+                  </div>
+                </div>
+                <div class="vk-tag__hazard" aria-hidden="true"></div>
+                <div class="vk-tag__meta"><span>12—14 JUN 2026</span><span>KREUZBERG — HALLENSTRASSE 02</span><span>ART / SOUND / TYPE / SPEED</span></div>
+              </div>
+
+              <!-- ACT II — RHYTHM -->
+              <div class="vk-act vk-act--2" data-vk-act="1">
+                <div class="vk-rhythm__meta">
+                  <span class="vk-kicker">ACT 02 — RHYTHM</span>
+                  <div><b data-vk-bpm>128</b><span>BPM<br>4/4</span></div>
+                </div>
+                <div class="vk-disc" aria-hidden="true"><i></i><span>128<small>BPM</small></span></div>
+                <div class="vk-mqs" aria-hidden="true">
+                  <div class="vk-mq vk-mq--a"><div class="vk-mq__t"><span>VEKTOR ✦ 128 BPM ✦ TURN IT UP ✦ </span><span>VEKTOR ✦ 128 BPM ✦ TURN IT UP ✦ </span></div></div>
+                  <div class="vk-mq vk-mq--b"><div class="vk-mq__t"><span>SOUND ✦ SPEED ✦ STATIC ✦ SWEAT ✦ </span><span>SOUND ✦ SPEED ✦ STATIC ✦ SWEAT ✦ </span></div></div>
+                  <div class="vk-mq vk-mq--c"><div class="vk-mq__t"><span>MOTION IS A VERB ✦ MOTION IS A VERB ✦ MOTION IS A VERB ✦ </span><span>MOTION IS A VERB ✦ MOTION IS A VERB ✦ MOTION IS A VERB ✦ </span></div></div>
+                  <div class="vk-mq vk-mq--d"><div class="vk-mq__t"><span>VEKTOR ✦ 128 BPM ✦ TURN IT UP ✦ </span><span>VEKTOR ✦ 128 BPM ✦ TURN IT UP ✦ </span></div></div>
+                </div>
+                <div class="vk-eq" aria-hidden="true"><span>SPECTRUM — LIVE</span><div class="vk-eq__bars"></div></div>
+                <div class="vk-beats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="vk-rhythm__stamp" aria-hidden="true"><b>LOUD</b><span>IS A COLOUR</span></div>
+              </div>
+
+              <!-- ACT III — CITY -->
+              <div class="vk-act vk-act--3" data-vk-act="2">
+                <svg class="vk-map" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g class="vk-map__grid">
+                    <path d="M0 135 H1200 M0 270 H1200 M0 405 H1200 M0 540 H1200 M150 0 V675 M300 0 V675 M450 0 V675 M600 0 V675 M750 0 V675 M900 0 V675 M1050 0 V675"/>
+                  </g>
+                  <path class="vk-map__route vk-map__route--ghost" d="M-20 220 H240 L360 320 H600 L690 230 H1240" fill="none" stroke="#e9e4d8" stroke-width="3" stroke-dasharray="3 14" opacity=".45"/>
+                  <path class="vk-map__route vk-map__route--red" id="vkRouteA" d="M-20 560 C 120 560 170 470 300 470 S 470 330 610 330 S 800 200 930 210 S 1120 150 1260 140" fill="none" stroke="#ff2e1f" stroke-width="13" stroke-linecap="round"/>
+                  <path class="vk-map__route vk-map__route--acid" id="vkRouteB" d="M180 700 C 230 600 360 590 470 540 S 640 540 760 440 S 910 440 1020 350 S 1130 290 1260 280" fill="none" stroke="#d8ff3e" stroke-width="8" stroke-linecap="round"/>
+                  <g class="vk-map__stops">
+                    <circle cx="300" cy="470" r="12"/><circle cx="610" cy="330" r="12"/><circle cx="930" cy="210" r="12"/>
+                    <circle cx="470" cy="540" r="9"/><circle cx="760" cy="440" r="9"/><circle cx="1020" cy="350" r="9"/>
+                    <circle cx="240" cy="220" r="8"/><circle cx="360" cy="320" r="8"/><circle cx="690" cy="230" r="8"/>
+                  </g>
+                  <g class="vk-map__labels">
+                    <text x="628" y="300">KOTTBUSSER TOR</text>
+                    <text x="782" y="412">GÖRLITZER PARK</text>
+                    <text x="1010" y="324" fill="#d8ff3e">WARSCHAUER STR.</text>
+                    <text x="306" y="500">KREUZBERG</text>
+                    <text x="372" y="352">OBERBAUM</text>
+                    <text x="700" y="208" fill="#ff6a5c">RAW</text>
+                  </g>
+                  <circle class="vk-map__dot vk-map__dot--red" r="17" fill="#ff2e1f" stroke="#0a0b0d" stroke-width="5"/>
+                  <circle class="vk-map__dot vk-map__dot--acid" r="13" fill="#d8ff3e" stroke="#0a0b0d" stroke-width="4"/>
+                  <circle class="vk-map__dot vk-map__dot--bone" r="11" fill="#e9e4d8" stroke="#0a0b0d" stroke-width="4"/>
+                </svg>
+                <div class="vk-city__shade" aria-hidden="true"></div>
+                <div class="vk-city__title">
+                  <span class="vk-kicker">ACT 03 — THE CITY IS THE CANVAS</span>
+                  <div class="vk-city__big"><span>12</span><i>—</i><span>14</span><small>JUN<br>2026</small></div>
+                  <p>Three days. Forty artists. Every wall, train and subwoofer in Kreuzberg turned into a moving surface.</p>
+                </div>
+                <div class="vk-city__chips">
+                  <span>LIVE MURALS</span><span>KINETIC TYPE</span><span>PROJECTION MAPPING</span><span>AFTERPARTY 128 BPM</span>
+                </div>
+              </div>
+
+              <div class="vk-spray" data-vk-spray aria-hidden="true"></div>
+
+              <div class="vk-hud vk-hud--bot hg-mono" aria-hidden="true">
+                <span data-vk-actlabel>ACT 01 / 03 — TAG</span>
+                <span class="vk-hud__tip">CLICK THE WALL TO SPRAY</span>
+                <span>128 BPM — 48 HRS — 1 CITY</span>
+              </div>
+            </div>
+
+            <div class="vk-deck">
+              <button class="vk-btn vk-btn--play" id="vkPlay" type="button" aria-label="Pause motion wall" data-cursor="link">
+                <span class="vk-btn__ico" id="vkPlayIco" aria-hidden="true">❚❚</span><span id="vkPlayTxt">Pause</span>
+              </button>
+              <div class="vk-acts" role="tablist" aria-label="Motion wall acts">
+                <button class="vk-actbtn is-active" type="button" role="tab" aria-selected="true" data-vk-go="0"><span>I</span> Tag</button>
+                <button class="vk-actbtn" type="button" role="tab" aria-selected="false" data-vk-go="1"><span>II</span> Rhythm</button>
+                <button class="vk-actbtn" type="button" role="tab" aria-selected="false" data-vk-go="2"><span>III</span> City</button>
+              </div>
+              <div class="vk-scrub" id="vkScrub" role="slider" tabindex="0" aria-label="Scrub motion wall timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="vk-scrub__fill" id="vkScrubFill"></span>
+                <span class="vk-scrub__marks" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+              <div class="vk-engine">
+                <span class="vk-engine__tag"><i></i>GSAP 3.13</span>
+                <span class="vk-engine__tag"><i></i>MOTION 12</span>
+                <button class="vk-btn vk-btn--spray" id="vkSpray" type="button" data-cursor="spray">Spray <span>✦</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="flagship__foot container">
+          <div><span>Client</span><p>VEKTOR Festival — Kreuzberg, Berlin</p></div>
+          <div><span>Role</span><p>Art direction, motion design, creative development</p></div>
+          <div><span>Stack</span><p>GSAP 3 (timeline, ScrollTrigger, MotionPath) + Motion 12 / Framer, SVG, CSS</p></div>
+          <div><span>Result</span><p>9,000 tickets sold in 72 hours. The wall ran 14 hours a day and never dropped a frame.</p></div>
+        </footer>
+      </article>
+
+      
+      <!-- ============================================================
+           FLAGSHIP 03 — UNSUPERVISED (the machine's own project)
+           ============================================================ -->
+      <article class="flagship flagship--us" id="project-unsupervised" data-project="unsupervised" aria-labelledby="usTitle">
+        <header class="flagship__head container">
+          <div class="flagship__lead">
+            <div class="flagship__kicker">
+              <span class="flagship__num">03</span>
+              <span class="flagship__cat">Self-initiated — designed by the machine</span>
+              <span class="flagship__dot"></span>
+              <span>2026</span>
+            </div>
+            <h3 class="flagship__title" id="usTitle" data-reveal>UNSUPERVISED<span class="flagship__mark">*</span></h3>
+            <p class="flagship__sub" data-reveal style="--d:80ms">No brief. No client. No human hand.</p>
+          </div>
+          <div class="flagship__aside" data-reveal style="--d:140ms">
+            <p class="flagship__desc">This one's mine. No client, no brief, no deadline. I wrote a poster engine that takes a four-digit seed, mixes it with a mood and a chaos dial, then composes a poster I'd never have come up with myself. Pick a mood, turn the dial, hit roll.</p>
+            <div class="flagship__actions">
+              <button class="btn btn--red" type="button" data-project-open="unsupervised" data-cursor="view"><span>Open case study</span><span class="btn__arrow">↗</span></button>
+              <span class="flagship__hint">Hit Space or Enter to roll a new poster.</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="flagship__body container">
+          <div class="us-machine" data-us>
+            <div class="us-stage">
+              <div class="us-stage__grid" aria-hidden="true"></div>
+              <div class="us-stage__frame hg-mono" aria-hidden="true"><span><i></i> LIVE OUTPUT — AUTOPOSTER V1.0</span><span>MACHINE / RESIDENT</span></div>
+              <div class="us-poster-wrap" id="usPosterWrap">
+                <div class="us-poster" id="usPoster" data-layout="split" data-shape="disc" data-palette="acid" role="img" aria-label="Generated poster: NOISE — is a language">
+                  <div class="us-poster__grid" aria-hidden="true"></div>
+                  <div class="us-shape" aria-hidden="true"><i></i><b></b></div>
+                  <div class="us-word" data-us-word aria-hidden="true">NOISE</div>
+                  <div class="us-script" data-us-script aria-hidden="true"><em>is a language</em></div>
+                  <div class="us-band" aria-hidden="true"><div class="us-band__t"><span>UNSUPERVISED ✦ NO BRIEF ✦ NO CLIENT ✦ NO HUMAN HAND ✦ UNSUPERVISED ✦ NO BRIEF ✦ NO CLIENT ✦ NO HUMAN HAND ✦ </span><span>UNSUPERVISED ✦ NO BRIEF ✦ NO CLIENT ✦ NO HUMAN HAND ✦ UNSUPERVISED ✦ NO BRIEF ✦ NO CLIENT ✦ NO HUMAN HAND ✦ </span></div></div>
+                  <div class="us-meta us-meta--top hg-mono" aria-hidden="true"><span>UNSUPERVISED®</span><span>AUTOPOSTER ENGINE</span><span data-us-seed>S-0000</span></div>
+                  <div class="us-sub hg-mono" data-us-sub aria-hidden="true">A STUDY IN<br>CONTROLLED NOISE</div>
+                  <div class="us-num" data-us-num aria-hidden="true">01</div>
+                  <div class="us-stamp" data-us-stamp aria-hidden="true"><span>NO HUMAN<br>HAND</span><i>✳</i></div>
+                  <div class="us-barcode" aria-hidden="true"></div>
+                  <div class="us-meta us-meta--bot hg-mono" aria-hidden="true"><span>INDIA — 28.61°N</span><span data-us-date>DEC 2026</span><span>SEED + MOOD = POSTER</span></div>
+                </div>
+                <div class="us-poster__ghost" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <aside class="us-panel">
+              <div class="us-panel__top">
+                <span class="eyebrow eyebrow--ink">Autoposter — live output</span>
+                <span class="us-status"><i></i> <b id="usSeedTxt">SEED 0000</b></span>
+              </div>
+              <h4 class="us-panel__title">One system.<br><em>Endless</em> posters.</h4>
+              <p class="us-panel__copy">No brief, no client, no deadline — so I wrote a system that composes identities I would never think of, then hit roll until one felt alive. This is the engine. Turn the dials.</p>
+
+              <div class="us-field">
+                <span class="us-field__label">Mood / palette</span>
+                <div class="us-moods" role="group" aria-label="Poster mood">
+                  <button class="us-mood is-active" type="button" data-us-mood="acid" aria-pressed="true"><i style="--c:#d8ff3e"></i>Acid</button>
+                  <button class="us-mood" type="button" data-us-mood="night" aria-pressed="false"><i style="--c:#ff2e1f"></i>Night</button>
+                  <button class="us-mood" type="button" data-us-mood="lilac" aria-pressed="false"><i style="--c:#b8a6ff"></i>Lilac</button>
+                  <button class="us-mood" type="button" data-us-mood="mono" aria-pressed="false"><i style="--c:#e9e4d8"></i>Mono</button>
+                </div>
+              </div>
+
+              <div class="us-field">
+                <div class="us-field__row"><label class="us-field__label" for="usChaos">Chaos dial</label><output id="usChaosOut" for="usChaos">62%</output></div>
+                <input class="us-range" id="usChaos" type="range" min="0" max="100" value="62" step="1" aria-label="Chaos level">
+                <div class="us-range__scale hg-mono" aria-hidden="true"><span>OBEDIENT</span><span>UNHINGED</span></div>
+              </div>
+
+              <div class="us-panel__actions">
+                <button class="us-roll" id="usRoll" type="button" data-cursor="roll"><span>Roll again</span><kbd>⏎</kbd></button>
+                <button class="us-copy" id="usCopy" type="button" data-cursor="link">Copy seed</button>
+              </div>
+              <div class="us-panel__log hg-mono" aria-live="polite"><span>OUTPUT</span><span id="usLog">Poster #0001 — split / NOISE / acid</span></div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="flagship__foot container">
+          <div><span>Client</span><p>None. Brief: none. Deadline: none.</p></div>
+          <div><span>Role</span><p>Concept, identity, generative engine, copy — all machine</p></div>
+          <div><span>Stack</span><p>Vanilla JS, seeded PRNG, GSAP, Motion (Framer), CSS container queries</p></div>
+          <div><span>Result</span><p>∞ posters. 0 humans. 1 rule: the machine has to feel something.</p></div>
+        </footer>
+      </article>
+
+      <!-- ============================================================
+           ARCHIVE — four earlier case studies
+           ============================================================ -->
+      <section class="arch" aria-labelledby="archTitle">
+        <header class="arch__head container" data-reveal>
+          <div>
+            <span class="eyebrow">Archive — 2024–26</span>
+            <h3 class="arch__title" id="archTitle">More from the <em>archive</em></h3>
+          </div>
+          <p>Four older projects: a streetwear drop, a nightlife app, a type specimen and a night bus service. Same rules as everything else — built from scratch, nothing off a template.</p>
+        </header>
+
+        <div class="arch__grid container">
+          <!-- A1 — TARMAC -->
+          <article class="arch__card" data-reveal style="--d:0ms">
+            <div class="arch__art">
+              <div class="art art--tarmac" data-tilt data-art="tarmac" aria-label="TARMAC storefront interface concept">
+                <div class="art__bar"><span class="art__dots"><i></i><i></i><i></i></span><span>tarmac.world / drop-04</span><span>DE / EN</span></div>
+                <div class="tarmac__word">TARMAC</div>
+                <div class="tarmac__sub">Streetwear for people<br>who don't queue quietly.</div>
+                <div class="tarmac__hazard"></div>
+                <div class="tarmac__stamp">NO<br>RESTOCK</div>
+                <div class="tarmac__product">
+                  <div class="tarmac__img"><span class="tarmac__img-num">04</span><span class="tarmac__img-tag">Oil slick / washed black</span></div>
+                  <div class="tarmac__prow"><strong>Oil Slick Hoodie</strong><span>€180</span></div>
+                  <div class="tarmac__sizes"><span>S</span><span>M</span><span class="on">L</span><span>XL</span><span class="tarmac__bag">Add to bag +</span></div>
+                </div>
+                <div class="tarmac__ticket">
+                  <span class="tarmac__ticket-k">Drop 04 — Members only</span>
+                  <strong>Fri 12.09<br>18:00 CET</strong>
+                  <div class="tarmac__ticket-row"><span>RSVP now</span><span>→</span></div>
+                  <div class="tarmac__barcode"></div>
+                </div>
+              </div>
+              <button class="arch__hit" type="button" data-project-open="tarmac" data-cursor="view" aria-label="Open TARMAC case study"></button>
+            </div>
+            <div class="arch__meta">
+              <div class="arch__meta-l"><span class="arch__idx">A—01</span><h4>TARMAC</h4><span class="arch__year">2026</span></div>
+              <p>A streetwear store built around Friday drops, with a checkout that holds up when everyone shows up at once.</p>
+              <ul class="arch__tags"><li>UX / UI</li><li>Headless Shopify</li><li>Commerce</li></ul>
+            </div>
+          </article>
+
+          <!-- A2 — NIGHTSHIFT -->
+          <article class="arch__card" data-reveal style="--d:90ms">
+            <div class="arch__art">
+              <div class="art art--night" data-tilt data-art="night" aria-label="Nightshift nightlife app interface concept">
+                <div class="art__bar art__bar--dark"><span class="art__dots"><i></i><i></i><i></i></span><span>nightshift.app / berlin</span><span>23:48 CET</span></div>
+                <div class="night__glow"></div>
+                <div class="night__bgword night__bgword--1">NIGHT</div>
+                <div class="night__bgword night__bgword--2">SHIFT</div>
+                <div class="night__chip night__chip--a">4 rooms open</div>
+                <div class="night__chip night__chip--b">12 min walk</div>
+                <div class="night__badge">Tonight<br>/ Berlin</div>
+                <div class="night__phone">
+                  <div class="phone__notch"></div>
+                  <div class="phone__screen">
+                    <div class="phone__status"><span>23:48</span><span>5G ▮▮▮</span></div>
+                    <div class="phone__top"><span>Berlin — Fri 12.09</span><span class="phone__filter">Filters +</span></div>
+                    <p class="phone__h">Find the <em>room,</em><br>not the line.</p>
+                    <div class="phone__map">
+                      <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <path d="M-10 30 H80 L130 80 H320" fill="none" stroke="rgba(233,228,216,.12)" stroke-width="2"/>
+                        <path d="M40 -10 V60 L100 120 V170" fill="none" stroke="rgba(233,228,216,.1)" stroke-width="2"/>
+                        <path d="M240 -10 V40 L190 90 V170" fill="none" stroke="rgba(233,228,216,.12)" stroke-width="2"/>
+                        <path d="M20 130 H100 L150 82 H240 L280 44 H320" fill="none" stroke="#ff2e1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="130" r="4.5" fill="#ff2e1f"/>
+                        <circle cx="150" cy="82" r="3.5" fill="#e9e4d8"/>
+                        <circle cx="240" cy="82" r="11" fill="none" stroke="#ff2e1f" opacity=".45"/>
+                        <circle cx="240" cy="82" r="4.5" fill="#0b0b0c" stroke="#ff2e1f" stroke-width="2.5"/>
+                      </svg>
+                      <span class="map-label map-label--a">Kreuzberg</span>
+                      <span class="map-label map-label--b">Neukölln</span>
+                      <span class="map-eta">12 min</span>
+                    </div>
+                    <div class="phone__event">
+                      <span class="phone__ev-logo">://</span>
+                      <div><strong>ABOUT BLANK</strong><small>Techno — Queer — 18+</small></div>
+                      <div class="phone__ev-time"><strong>23:00</strong><small>Open</small></div>
+                    </div>
+                    <div class="phone__event">
+                      <span class="phone__ev-logo phone__ev-logo--out">O</span>
+                      <div><strong>OXI</strong><small>House — Open air</small></div>
+                      <div class="phone__ev-time"><strong>00:30</strong><small>Open</small></div>
+                    </div>
+                    <div class="phone__tabs"><span>Map</span><span class="on">Tonight</span><span>Saved</span></div>
+                  </div>
+                </div>
+              </div>
+              <button class="arch__hit" type="button" data-project-open="nightshift" data-cursor="view" aria-label="Open Nightshift case study"></button>
+            </div>
+            <div class="arch__meta">
+              <div class="arch__meta-l"><span class="arch__idx">A—02</span><h4>NIGHTSHIFT</h4><span class="arch__year">2026</span></div>
+              <p>A nightlife app that answers the only question that matters at 1am: where should we actually go?</p>
+              <ul class="arch__tags"><li>Product design</li><li>iOS / SwiftUI</li><li>Nightlife</li></ul>
+            </div>
+          </article>
+
+          <!-- A3 — FLUX FOUNDRY -->
+          <article class="arch__card" data-reveal style="--d:60ms">
+            <div class="arch__art">
+              <div class="art art--flux" data-tilt data-flux data-art="flux" aria-label="Flux Foundry variable type tester concept">
+                <div class="art__bar"><span class="art__dots"><i></i><i></i><i></i></span><span>fluxfoundry.type / specimen-01</span><span>Variable</span></div>
+                <div class="flux__meta"><span>Flux Foundry</span><span>Specimen Nº 01</span><span>Berlin, DE</span></div>
+                <div class="flux__ghost" aria-hidden="true">Aa</div>
+                <div class="flux__aa">Aa</div>
+                <p class="flux__copy">One typeface.<em>Every temperature.</em></p>
+                <div class="flux__panel">
+                  <div class="flux__panel-top"><span>FLUX GROTESK</span><span>VARIABLE / 100–900</span></div>
+                  <div class="flux__row"><span>WGHT</span><span class="flux__track"><i class="flux__thumb"></i></span><b class="flux__wlabel">800</b></div>
+                  <div class="flux__row"><span>SLNT</span><span class="flux__track"><i class="flux__thumb flux__thumb--2"></i></span><b class="flux__slabel">-04</b></div>
+                  <div class="flux__sample"><span>Hamburgefonstiv 0123</span><span>Move cursor →</span></div>
+                </div>
+                <div class="flux__marquee" aria-hidden="true">
+                  <div class="flux__mq"><span>FLUX GROTESK — VARIABLE — 100 TO 900 — FLUX GROTESK — VARIABLE — 100 TO 900 —&nbsp;</span><span>FLUX GROTESK — VARIABLE — 100 TO 900 — FLUX GROTESK — VARIABLE — 100 TO 900 —&nbsp;</span></div>
+                </div>
+              </div>
+              <button class="arch__hit" type="button" data-project-open="flux" data-cursor="view" aria-label="Open Flux Foundry case study"></button>
+            </div>
+            <div class="arch__meta">
+              <div class="arch__meta-l"><span class="arch__idx">A—03</span><h4>FLUX FOUNDRY</h4><span class="arch__year">2025</span></div>
+              <p>A launch site for a variable typeface you can bend, stretch and crank up with your cursor.</p>
+              <ul class="arch__tags"><li>Art direction</li><li>Creative dev</li><li>Type</li></ul>
+            </div>
+          </article>
+
+          <!-- A4 — NACHTLINIE -->
+          <article class="arch__card" data-reveal style="--d:150ms">
+            <div class="arch__art">
+              <div class="art art--nacht" data-tilt data-art="nacht" aria-label="Nachtlinie night transit interface concept">
+                <div class="art__bar art__bar--dark"><span class="art__dots"><i></i><i></i><i></i></span><span>nachtlinie.berlin / live</span><span>N8 · 23:48</span></div>
+                <svg class="nacht__map" viewBox="0 0 800 469" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M-20 405 H170 L250 325 H590 L670 245 H830" stroke="rgba(233,228,216,.18)" stroke-width="2" stroke-dasharray="2 8"/>
+                    <path d="M95 -20 V95 L185 185 V330 L95 420 V500" stroke="rgba(233,228,216,.14)" stroke-width="2"/>
+                    <path d="M830 90 H650 L560 180 V300 L480 380 H340" stroke="rgba(233,228,216,.14)" stroke-width="2" stroke-dasharray="2 8"/>
+                    <path d="M370 -20 V75 L455 160 V250" stroke="rgba(233,228,216,.1)" stroke-width="2"/>
+                    <path d="M-20 330 H140 L235 235 H470 L560 145 H820" stroke="#e9e4d8" stroke-width="9"/>
+                    <path d="M225 -20 V85 L325 185 V330 L245 410 V500" stroke="#ff2e1f" stroke-width="8"/>
+                  </g>
+                  <g fill="#12151a" stroke="#e9e4d8" stroke-width="4">
+                    <circle cx="140" cy="330" r="9"/><circle cx="235" cy="235" r="9"/><circle cx="390" cy="235" r="7"/><circle cx="470" cy="235" r="9"/><circle cx="560" cy="145" r="9"/><circle cx="690" cy="145" r="7"/>
+                  </g>
+                  <g fill="#12151a" stroke="#ff2e1f" stroke-width="4">
+                    <circle cx="225" cy="85" r="9"/><circle cx="325" cy="185" r="9"/><circle cx="325" cy="330" r="9"/><circle cx="245" cy="410" r="9"/>
+                  </g>
+                  <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4" fill="rgba(233,228,216,.62)">
+                    <text x="42" y="362">ALEXANDERPLATZ</text>
+                    <text x="196" y="272">ROSENTHALER PL.</text>
+                    <text x="363" y="270">SCHÖNHAUSER ALLEE</text>
+                    <text x="492" y="112">PRENZLAUER ALLEE</text>
+                    <text x="252" y="64" fill="#ff2e1f">N8 · 03 MIN</text>
+                    <text x="42" y="452" fill="rgba(233,228,216,.4)">NACHTLINIE / NETZ 2026</text>
+                  </g>
+                </svg>
+                <div class="nacht__brand">
+                  <span class="nacht__n8">N8</span>
+                  <div><strong>NACHTLINIE</strong><small>Berlin night transit — live</small></div>
+                </div>
+                <div class="nacht__board">
+                  <div class="nacht__board-head"><span>N8 → Ostkreuz</span><span>Pl. 2</span></div>
+                  <div class="nacht__board-main"><span>Alexanderplatz</span><strong>03<small>min</small></strong></div>
+                  <ul>
+                    <li><span>N6 → Wedding</span><span>09</span></li>
+                    <li><span>U8 → Hermannplatz</span><span>14</span></li>
+                    <li><span>N1 → Warschauer Str.</span><span>21</span></li>
+                  </ul>
+                </div>
+                <div class="nacht__ticket">
+                  <div class="nacht__ticket-top"><span>Einzelticket</span><span>Night</span></div>
+                  <strong>€2,90</strong>
+                  <small>Valid 18:00 — 05:00</small>
+                  <div class="nacht__qr" aria-hidden="true"></div>
+                </div>
+                <div class="nacht__ticker">Next N8 in 03 min<br>Night network — 14 lines live</div>
+              </div>
+              <button class="arch__hit" type="button" data-project-open="nachtlinie" data-cursor="view" aria-label="Open Nachtlinie case study"></button>
+            </div>
+            <div class="arch__meta">
+              <div class="arch__meta-l"><span class="arch__idx">A—04</span><h4>NACHTLINIE</h4><span class="arch__year">2025</span></div>
+              <p>Berlin's night buses, redesigned so you can read the whole network at a glance when it's 3am and your phone is at 4%.</p>
+              <ul class="arch__tags"><li>Service design</li><li>React Native</li><li>Transit</li></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- END STRIP -->
+      <aside class="work__end container" data-reveal aria-label="Start a project">
+        <div class="work__end-copy">
+          <span class="eyebrow">Next slot — Feb 2027</span>
+          <h3>Your project <em>next?</em></h3>
+        </div>
+        <p>One person from the first sketch to launch day. Tell me what you're building, or keep poking around the work for a while.</p>
+        <a href="#contact" class="btn btn--red" data-cursor="link"><span>Start a project</span><span class="btn__arrow">↗</span></a>
+      </aside>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto" id="manifesto" aria-labelledby="manifestoTitle">
+      <div class="container">
+        <header class="manifesto__head">
+          <span class="eyebrow eyebrow--dark">(02) — Position</span>
+          <span class="manifesto__kicker">A short manifesto, typed loudly.</span>
+        </header>
+        <h2 class="manifesto__text" id="manifestoTitle" data-fill-text>
+          <span class="w">The</span> <span class="w">web</span> <span class="w">doesn't</span> <span class="w">need</span> <span class="w">another</span> <span class="w">template.</span> <span class="w">It</span> <span class="w">needs</span> <span class="w">a</span> <span class="w w--em"><em>pulse.</em></span>
+        </h2>
+        <div class="manifesto__foot">
+          <p>Most sites look like they were approved by a committee that was scared of the client. I make the other kind: sharp, deliberate and a little uncomfortable, with the engineering to back it up.</p>
+          <div class="manifesto__sig">Anubhav<span>India — 2026</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="container services__grid">
+        <header class="services__aside">
+          <span class="eyebrow">(03) — Capabilities</span>
+          <h2 class="section-title" id="servicesTitle">What I do <em>well</em></h2>
+          <p>Strategy, design and code in one pair of hands. Fewer hand-offs, fewer things lost in translation, faster launches.</p>
+          <a class="btn btn--ghost" href="#contact" data-cursor="link"><span>Start a project</span><span class="btn__arrow">↗</span></a>
+        </header>
+        <ol class="services__list">
+          <li class="service" data-reveal style="--d:0ms">
+            <span class="service__num">01</span>
+            <div class="service__body">
+              <h3>Interface &amp; product design</h3>
+              <p>From a messy brief to a design system that holds up with real users: flows, prototypes, dark-mode apps, checkout. Every argument settled in pixels before a line of code is written.</p>
+              <ul class="service__tags"><li>UX flows</li><li>UI systems</li><li>Prototyping</li><li>Design ops</li></ul>
+            </div>
+            <span class="service__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="service" data-reveal style="--d:80ms">
+            <span class="service__num">02</span>
+            <div class="service__body">
+              <h3>Creative development</h3>
+              <p>Hand-built front-ends with modern JavaScript, WebGL and CSS. No page-builder bloat, no template tax, and it has to hold sixty frames a second before I'll ship it.</p>
+              <ul class="service__tags"><li>Front-end</li><li>WebGL</li><li>Headless CMS</li><li>Performance</li></ul>
+            </div>
+            <span class="service__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="service" data-reveal style="--d:160ms">
+            <span class="service__num">03</span>
+            <div class="service__body">
+              <h3>Motion &amp; interaction</h3>
+              <p>Scroll choreography, liquid cursors, transitions that actually mean something. Motion should do a job; I don't bolt it on at the end.</p>
+              <ul class="service__tags"><li>Scroll systems</li><li>Micro-interactions</li><li>Prototyping</li><li>Direction</li></ul>
+            </div>
+            <span class="service__arrow" aria-hidden="true">↗</span>
+          </li>
+          <li class="service" data-reveal style="--d:240ms">
+            <span class="service__num">04</span>
+            <div class="service__body">
+              <h3>Brand &amp; art direction</h3>
+              <p>Identity systems with teeth: type, tone, colour and a clear set of rules, so everything still looks right once the deck is closed.</p>
+              <ul class="service__tags"><li>Identity</li><li>Type systems</li><li>Campaigns</li><li>Guidelines</li></ul>
+            </div>
+            <span class="service__arrow" aria-hidden="true">↗</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <header class="about__head">
+          <span class="eyebrow">(04) — Operator</span>
+          <h2 class="section-title" id="aboutTitle">Designer by trade.<br><em>Troublemaker</em> by default.</h2>
+        </header>
+        <div class="about__grid">
+          <figure class="id-card" aria-label="Anubhav operator identity card — graphic illustration">
+            <div class="id-card__top"><span>Operator ID — 001</span><span>Valid / 2026–27</span></div>
+            <div class="id-card__disc" aria-hidden="true"></div>
+            <div class="id-card__nv" aria-hidden="true">A/B</div>
+            <div class="id-card__strip" aria-hidden="true"><span>Independent — India — Since 2018 —</span></div>
+            <figcaption class="id-card__bottom">
+              <div><strong>ANUBHAV</strong><span>UI designer + creative developer</span></div>
+              <div class="id-card__barcode" aria-hidden="true"></div>
+            </figcaption>
+          </figure>
+          <div class="about__copy">
+            <p class="lead">I'm Anubhav, a designer and developer based in India. I build websites and products for people who'd rather stand out than fit in.</p>
+            <p>For the past eight years I've worked with labels, clubs, museums and a few very stubborn founders, turning half-formed ideas into things people actually feel. I think in code, obsess over type, and treat load time as part of the design.</p>
+            <p>No account managers, no hand-off theatre. You get one senior person from the first sketch to the day it goes live, and someone who'll push back when an idea could be sharper.</p>
+            <dl class="stats">
+              <div><dd data-count="8" data-pad="2">08</dd><dt>Years independent</dt></div>
+              <div><dd data-count="42" data-suffix="+">42+</dd><dt>Products shipped</dt></div>
+              <div><dd data-count="6" data-pad="2">06</dd><dt>Industry awards</dt></div>
+            </dl>
+            <div class="about__meta">
+              <div><span>Currently</span><p>Independent — booking Q1 '27</p></div>
+              <div><span>Previously</span><p>Studio Nmbrs, Berlin<br>Freelance, India</p></div>
+              <div><span>Toolkit</span><p>Figma, TypeScript, WebGL,<br>After Effects, Blender</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="recognition">
+          <div class="recognition__head"><span class="eyebrow">Recognition / selected</span><span class="eyebrow">2024 — 2026</span></div>
+          <ul>
+            <li><span>Awwwards — Site of the Day</span><span>× 3</span><span>2024–26</span></li>
+            <li><span>CSS Design Awards — Website of the Day</span><span>× 2</span><span>2025</span></li>
+            <li><span>FWA — Site of the Day</span><span>× 1</span><span>2025</span></li>
+            <li><span>ADC Europe — Bronze, Digital Craft</span><span>× 1</span><span>2024</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__disc" aria-hidden="true"></div>
+      <div class="container">
+        <header class="contact__head">
+          <span class="eyebrow eyebrow--ink">(05) — Next move</span>
+          <span class="contact__kicker">Booking new projects from Feb 2027</span>
+        </header>
+        <h2 class="contact__title" id="contactTitle">Got something that needs to be <em>loud?</em></h2>
+        <div class="contact__row">
+          <a class="contact__email" href="mailto:hello@anubhav.studio" data-cursor="copy">hello@<br>anubhav.studio<span>↗</span></a>
+          <div class="contact__side">
+            <p>Tell me what you're building, who it's for and when it needs to be live. I answer every serious email within two days.</p>
+            <div class="contact__buttons">
+              <a class="btn btn--ink" href="mailto:hello@anubhav.studio" data-cursor="link"><span>Tell me about it</span><span class="btn__arrow">↗</span></a>
+              <button class="btn btn--outline-ink" id="copyEmail" type="button" data-cursor="link"><span id="copyEmailLabel">Copy email</span><span class="btn__arrow">⧉</span></button>
+            </div>
+            <p class="contact__minute">Prefer talking? <a href="mailto:hello@anubhav.studio?subject=20-min%20intro%20call" data-cursor="link">Book a 20-minute intro call ↗</a></p>
+          </div>
+        </div>
+        <div class="contact__foot">
+          <span>India — <time id="clockContact">00:00:00</time> IST</span>
+          <span>Project starts from €6k / $7k</span>
+          <span>Remote worldwide, in-person for good reasons</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-foot">
+    <div class="foot__band" aria-hidden="true">
+      <div class="marquee-track marquee-track--ghost">
+        <div class="marquee-group"><span>ANUBHAV®</span><span>ANUBHAV®</span></div>
+        <div class="marquee-group"><span>ANUBHAV®</span><span>ANUBHAV®</span></div>
+      </div>
+    </div>
+    <div class="container foot__row">
+      <span>©2026 Anubhav Studio — All wrongs reserved.</span>
+      <nav class="foot__social" aria-label="Social links">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" data-cursor="link">Instagram</a>
+        <a href="https://www.are.na/" target="_blank" rel="noopener" data-cursor="link">Are.na</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" data-cursor="link">LinkedIn</a>
+        <a href="https://read.cv/" target="_blank" rel="noopener" data-cursor="link">Read.cv</a>
+      </nav>
+      <a href="#top" class="foot__top" data-cursor="link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ CASE STUDY MODAL ============ -->
+  <div class="case" id="caseModal" aria-hidden="true">
+    <div class="case__backdrop" data-case-close></div>
+    <div class="case__panel" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+      <header class="case__bar">
+        <span class="case__bar-index" id="caseIndex">Case 01 / 07</span>
+        <span class="case__bar-name">Anubhav — Selected work</span>
+        <button class="case__close" id="caseClose" type="button" data-case-close data-cursor="link">Close <span>✕</span></button>
+      </header>
+      <div class="case__scroll" id="caseScroll">
+        <div class="case__hero">
+          <div class="case__art" id="caseArt"></div>
+          <div class="case__intro">
+            <div>
+              <span class="eyebrow" id="caseSector">Sector</span>
+              <h2 id="caseTitle">Project</h2>
+              <p class="case__tagline" id="caseTagline"></p>
+            </div>
+            <dl class="case__facts" id="caseFacts"></dl>
+          </div>
+        </div>
+        <div class="case__body">
+          <div class="case__copy">
+            <h3>The brief</h3>
+            <p id="caseBrief"></p>
+            <h3>What I did</h3>
+            <ul id="caseDid"></ul>
+          </div>
+          <aside class="case__results" id="caseResults" aria-label="Outcomes"></aside>
+        </div>
+        <div class="case__next">
+          <span>Next case</span>
+          <button id="caseNext" type="button" data-cursor="link"><span class="case__next-label">Next project</span><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liquid reveal goo filter: melts the blob + trailing droplet together -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquid-goo" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/MotionPathPlugin.min.js"></script>
+  <script src="assets/vendor/motion.min.js"></script>
+  <script src="js/fluid.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>
