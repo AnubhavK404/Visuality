@@ -644,7 +644,7 @@
         clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
         clone.querySelectorAll('[data-cursor]').forEach(function (el) { el.removeAttribute('data-cursor'); });
         clone.querySelectorAll('[data-vk-drag]').forEach(function (el) { el.removeAttribute('data-vk-drag'); });
-        /* cursor-driven liquid layers belong to the archive card only, never the modal preview */
+        /* reveal layers belong to their own host, never the modal preview */
         clone.querySelectorAll('.liquid-reveal').forEach(function (el) { el.remove(); });
         clone.removeAttribute('id');
         clone.removeAttribute('data-cursor');
@@ -705,7 +705,7 @@
     caseIdx = i;
     if (menuOpen) setMenu(false);
     lastFocus = doc.activeElement;
-    /* dismiss any cursor reveal that was open on the card (mouse, keyboard or touch open) */
+    /* dismiss any active cursor reveal so it never lingers over the modal */
     doc.querySelectorAll('.liquid-reveal.is-on').forEach(function (el) { el.classList.remove('is-on'); });
     fillCase(id);
     caseOpen = true;

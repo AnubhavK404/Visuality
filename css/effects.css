@@ -211,55 +211,6 @@
   transition-delay: 0.14s;
 }
 
-/* A1 — TARMAC: iridescent "oil slick" drop layer */
-.liquid-reveal[data-liquid="tarmac"] {
-  --lg-bg:
-    radial-gradient(70% 90% at 18% 16%, rgba(255, 46, 31, 0.96), transparent 58%),
-    radial-gradient(66% 82% at 88% 18%, rgba(122, 92, 255, 0.96), transparent 60%),
-    radial-gradient(76% 86% at 68% 96%, rgba(255, 214, 10, 0.92), transparent 58%),
-    linear-gradient(140deg, #0a0b0f 0%, #1b1030 52%, #2b0a0d 100%);
-}
-.liquid-reveal[data-liquid="tarmac"] .liquid-reveal__word { color: var(--bone); text-shadow: 0.055em 0.055em 0 var(--red); }
-
-/* A2 — NIGHTSHIFT: cream/acid inverse of the dark app */
-.liquid-reveal[data-liquid="night"] {
-  --lg-bg:
-    radial-gradient(70% 85% at 22% 20%, #fff3e2 0%, transparent 60%),
-    radial-gradient(65% 72% at 82% 24%, #ffd23f 0%, transparent 58%),
-    radial-gradient(82% 82% at 54% 100%, #ff2e1f 0%, transparent 62%),
-    linear-gradient(135deg, #ffe9d6 0%, #ff9770 52%, #ff2e1f 100%);
-}
-.liquid-reveal[data-liquid="night"] .liquid-reveal__blob::after {
-  background-image:
-    linear-gradient(rgba(10, 11, 13, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 11, 13, 0.12) 1px, transparent 1px);
-  mix-blend-mode: multiply;
-}
-.liquid-reveal[data-liquid="night"] .liquid-reveal__word { color: var(--ink); text-shadow: 0.055em 0.055em 0 rgba(255, 255, 255, 0.55); }
-.liquid-reveal[data-liquid="night"] .liquid-reveal__sub { color: rgba(10, 11, 13, 0.82); }
-
-/* A3 — FLUX FOUNDRY: acid specimen layer */
-.liquid-reveal[data-liquid="flux"] {
-  --lg-bg:
-    radial-gradient(70% 80% at 18% 22%, #d8ff3e 0%, transparent 58%),
-    radial-gradient(70% 80% at 84% 76%, #b8a6ff 0%, transparent 60%),
-    radial-gradient(62% 62% at 74% 14%, #ff2e1f 0%, transparent 56%),
-    linear-gradient(150deg, #101208 0%, #1a1c0b 52%, #141026 100%);
-}
-.liquid-reveal[data-liquid="flux"] .liquid-reveal__word { font-size: clamp(3.4rem, 12.4cqw, 9.6rem); color: #d8ff3e; text-shadow: 0.055em 0.055em 0 var(--red); }
-.liquid-reveal[data-liquid="flux"] .liquid-reveal__sub { color: rgba(233, 228, 216, 0.86); }
-
-/* A4 — NACHTLINIE: electric night-transit map */
-.liquid-reveal[data-liquid="nacht"] {
-  --lg-bg:
-    radial-gradient(62% 72% at 24% 72%, #7df9ff 0%, transparent 58%),
-    radial-gradient(62% 72% at 82% 22%, #5b6cff 0%, transparent 60%),
-    radial-gradient(52% 62% at 62% 98%, #ff2e1f 0%, transparent 60%),
-    linear-gradient(150deg, #06121f 0%, #081c33 52%, #0a0b0d 100%);
-}
-.liquid-reveal[data-liquid="nacht"] .liquid-reveal__word { font-size: clamp(3.2rem, 10.6cqw, 8.4rem); color: #ffd23f; text-shadow: 0.06em 0.06em 0 var(--red); }
-.liquid-reveal[data-liquid="nacht"] .liquid-reveal__sub { color: rgba(233, 228, 216, 0.86); }
-
 /* Hero poster — hidden neon inverse */
 .liquid-reveal--poster .liquid-reveal__word { font-size: clamp(2.5rem, 4.4vw, 4.4rem); }
 .liquid-reveal--poster .liquid-reveal__sub { font-size: clamp(7.5px, 0.82vw, 9.5px); }

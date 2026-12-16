@@ -208,16 +208,12 @@
   })();
 
   /* ============================================================
-     B. Liquid cursor reveals — solid visuals hide a second world
+     B. Liquid cursor reveal — hero poster only
      ============================================================ */
   (function initLiquidReveals() {
     if (!fine) return;
 
     var data = {
-      tarmac: { word: 'NO RESTOCK', sub: 'TARMAC / DROP 04 / REVEALED' },
-      night: { word: 'OPEN LATE', sub: 'NIGHTSHIFT / 4 ROOMS OPEN / 23:48' },
-      flux: { word: 'Aa', sub: 'FLUX GROTESK / VARIABLE / 100\u2014900' },
-      nacht: { word: 'N8', sub: 'NACHTLINIE / NIGHT TRANSIT / LIVE' },
       poster: { word: 'NIGHT<br>SHIFT', sub: 'ABOUT BLANK / OXI / 23:00' }
     };
 
@@ -241,13 +237,6 @@
     }
 
     var items = [];
-    $$('.arch__grid .art[data-art]').forEach(function (art) {
-      var skin = art.getAttribute('data-art');
-      if (!data[skin]) return;
-      var layer = build(skin, false);
-      art.appendChild(layer);
-      items.push({ host: art.closest('.arch__art') || art, layer: layer });
-    });
 
     var posterInner = $('.hero-poster__inner');
     if (posterInner) {
