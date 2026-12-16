@@ -363,6 +363,8 @@
       host.addEventListener('pointermove', move);
       host.addEventListener('pointerleave', leave);
       host.addEventListener('pointercancel', leave);
+      /* clicking opens the case modal: dissolve the reveal so it never lingers under or after it */
+      host.addEventListener('pointerdown', leave);
     });
   })();
 
