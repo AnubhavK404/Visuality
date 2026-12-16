@@ -284,3 +284,133 @@
   .hero__spot { display: none; }
   .tm-word, .tm-word-i, .tm-char, .tg-word { will-change: auto; }
 }
+
+/* ============================================================
+   7. Archive card choreography — each art is a small live scene
+   ============================================================ */
+.arch__tags::after {
+  content: 'View case ↗';
+  margin-left: auto; align-self: center;
+  font-family: var(--font-m); font-weight: 600;
+  font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--red); white-space: nowrap;
+  opacity: 0; transform: translateX(-8px);
+  transition: opacity 0.35s ease, transform 0.45s var(--ease);
+}
+.arch__card:hover .arch__tags::after,
+.arch__card:focus-within .arch__tags::after { opacity: 1; transform: none; }
+.arch__card:hover .arch__tags li,
+.arch__card:focus-within .arch__tags li { border-color: rgba(255, 46, 31, 0.34); }
+
+@media (hover: hover) and (pointer: fine) {
+  .arch__card .tarmac__product,
+  .arch__card .tarmac__ticket,
+  .arch__card .tarmac__stamp,
+  .arch__card .tarmac__word,
+  .arch__card .tarmac__hazard,
+  .arch__card .night__phone,
+  .arch__card .night__chip,
+  .arch__card .night__bgword,
+  .arch__card .flux__panel,
+  .arch__card .nacht__board,
+  .arch__card .nacht__ticket,
+  .arch__card .nacht__brand { will-change: transform; }
+
+  /* --- TARMAC: the drop table rearranges itself under the pointer --- */
+  .tarmac__word { transition: transform 0.6s var(--ease); }
+  .tarmac__product { transition: transform 0.5s var(--ease); }
+  .tarmac__ticket { transition: transform 0.5s var(--ease); }
+  .tarmac__stamp { transition: transform 0.55s var(--ease); }
+  .arch__card:hover .tarmac__word,
+  .arch__card:focus-within .tarmac__word {
+    transform: translate3d(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -6px), 0);
+  }
+  .arch__card:hover .tarmac__product,
+  .arch__card:focus-within .tarmac__product {
+    transform: rotate(-1.8deg) translate3d(calc(var(--px, 0) * 15px), calc(var(--py, 0) * 11px - 9px), 0);
+  }
+  .arch__card:hover .tarmac__ticket,
+  .arch__card:focus-within .tarmac__ticket {
+    transform: rotate(2.6deg) translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 8px - 12px), 0);
+  }
+  .arch__card:hover .tarmac__stamp,
+  .arch__card:focus-within .tarmac__stamp {
+    transform: rotate(-5deg) translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -6px), 0) scale(1.04);
+  }
+  .arch__card:hover .tarmac__hazard { animation: arch-hazard 0.9s linear infinite; }
+  .arch__card:hover .tarmac__barcode { animation: arch-scan 1.5s steps(5) infinite; }
+
+  /* --- NIGHTSHIFT: phone lifts, map route redraws, chips drift --- */
+  .night__phone { transition: transform 0.55s var(--ease); }
+  .night__chip { transition: transform 0.55s var(--ease); }
+  .night__bgword { transition: transform 0.6s var(--ease); }
+  .arch__card:hover .night__phone,
+  .arch__card:focus-within .night__phone {
+    transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -9px - 10px), 0) rotate(0.9deg);
+  }
+  .arch__card:hover .night__chip--a,
+  .arch__card:focus-within .night__chip--a {
+    transform: translate3d(calc(var(--px, 0) * 9px), calc(var(--py, 0) * 7px), 0);
+  }
+  .arch__card:hover .night__chip--b,
+  .arch__card:focus-within .night__chip--b {
+    transform: translate3d(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 4px), 0);
+  }
+  .arch__card:hover .night__bgword--1,
+  .arch__card:focus-within .night__bgword--1 {
+    transform: translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 8px), 0);
+  }
+  .arch__card:hover .night__bgword--2,
+  .arch__card:focus-within .night__bgword--2 {
+    transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -9px), 0);
+  }
+  .night__route { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .arch__card:hover .night__route { animation: arch-route 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  /* --- FLUX: the specimen panel leans in, the marquee speeds up --- */
+  .flux__panel { transition: transform 0.5s var(--ease); }
+  .arch__card:hover .flux__panel,
+  .arch__card:focus-within .flux__panel {
+    transform: rotate(0.7deg) translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -8px - 7px), 0);
+  }
+  .arch__card:hover .flux__mq { animation-duration: 7s; }
+
+  /* --- NACHTLINIE: board lifts, route crawls, ticket slides --- */
+  .nacht__board { transition: transform 0.5s var(--ease); }
+  .nacht__ticket { transition: transform 0.5s var(--ease); }
+  .nacht__brand { transition: transform 0.55s var(--ease); }
+  .arch__card:hover .nacht__board,
+  .arch__card:focus-within .nacht__board {
+    transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -7px - 7px), 0);
+  }
+  .arch__card:hover .nacht__ticket,
+  .arch__card:focus-within .nacht__ticket {
+    transform: rotate(1.6deg) translate3d(calc(var(--px, 0) * 9px), calc(var(--py, 0) * 6px - 9px), 0);
+  }
+  .arch__card:hover .nacht__brand,
+  .arch__card:focus-within .nacht__brand {
+    transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px), 0);
+  }
+  .nacht__route { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .arch__card:hover .nacht__route { animation: arch-route 2.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .nacht__board-main strong.is-tick { animation: arch-tick 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+@keyframes arch-hazard { to { background-position: 32px 0; } }
+@keyframes arch-scan { 50% { opacity: 0.45; } }
+@keyframes arch-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arch-tick {
+  from { opacity: 0.2; transform: translateY(-10%); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch__card .tarmac__product, .arch__card .tarmac__ticket, .arch__card .tarmac__stamp,
+  .arch__card .tarmac__word, .arch__card .night__phone, .arch__card .night__chip,
+  .arch__card .night__bgword, .arch__card .flux__panel, .arch__card .nacht__board,
+  .arch__card .nacht__ticket, .arch__card .nacht__brand { transform: none !important; transition: none !important; }
+  .arch__card:hover .tarmac__hazard,
+  .arch__card:hover .tarmac__barcode,
+  .arch__card:hover .night__route,
+  .arch__card:hover .nacht__route { animation: none !important; }
+}

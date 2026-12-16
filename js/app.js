@@ -267,7 +267,7 @@
     io.observe(stats);
   }
 
-  /* ---------------- 10. Project tilt + interactive Flux specimen ---------------- */
+  /* ---------------- 10. Archive cards: tilt, depth parallax + live props ---------------- */
   (function initArtInteractions() {
     if (!finePointer.matches || reducedMotion) return;
 
@@ -281,6 +281,25 @@
       var fluxS = hasFlux ? $('.flux__slabel', art) : null;
       var fluxPanel = hasFlux ? $('.flux__panel', art) : null;
 
+      /* NACHTLINIE — the departure board actually counts down while you hover */
+      var nachtMinute = $('.nacht__board-main strong', art);
+      var nachtValue = nachtMinute ? nachtMinute.firstChild : null;
+      var nachtCount = 3;
+      var nachtTimer = 0;
+
+      project.addEventListener('pointerenter', function () {
+        project.classList.add('is-hover');
+        if (nachtMinute && nachtValue && !nachtTimer) {
+          nachtTimer = window.setInterval(function () {
+            nachtCount = nachtCount > 1 ? nachtCount - 1 : 3;
+            nachtValue.nodeValue = '0' + nachtCount;
+            nachtMinute.classList.remove('is-tick');
+            void nachtMinute.offsetWidth;
+            nachtMinute.classList.add('is-tick');
+          }, 2500);
+        }
+      });
+
       project.addEventListener('pointermove', function (e) {
         var r = project.getBoundingClientRect();
         var nx = clamp((e.clientX - r.left) / r.width, 0, 1);
@@ -288,6 +307,8 @@
         project.classList.add('is-tilting');
         art.style.setProperty('--tilt-x', ((nx - 0.5) * 2.4).toFixed(2));
         art.style.setProperty('--tilt-y', ((ny - 0.5) * 1.8).toFixed(2));
+        art.style.setProperty('--px', ((nx - 0.5) * 2).toFixed(3));
+        art.style.setProperty('--py', ((ny - 0.5) * 2).toFixed(3));
 
         if (hasFlux && fluxAA) {
           var pr = (fluxPanel || art).getBoundingClientRect();
@@ -300,17 +321,24 @@
         }
       });
 
-      project.addEventListener('pointerleave', function () {
-        project.classList.remove('is-tilting');
+      function resetCard() {
+        project.classList.remove('is-tilting', 'is-hover');
         art.style.setProperty('--tilt-x', '0');
         art.style.setProperty('--tilt-y', '0');
+        art.style.setProperty('--px', '0');
+        art.style.setProperty('--py', '0');
+        if (nachtTimer) { window.clearInterval(nachtTimer); nachtTimer = 0; }
+        if (nachtValue) nachtValue.nodeValue = '03';
         if (hasFlux && fluxAA) {
           fluxAA.style.fontVariationSettings = '';
           if (fluxThumb) fluxThumb.style.setProperty('--flux-pos', '72%');
           if (fluxW) fluxW.textContent = '800';
           if (fluxS) fluxS.textContent = '-04';
         }
-      });
+      }
+
+      project.addEventListener('pointerleave', resetCard);
+      project.addEventListener('pointercancel', resetCard);
     });
   })();
 
@@ -322,7 +350,7 @@
       title: 'HYPERGRID',
       tagline: 'A museum for the digitally unnatural.',
       facts: [
-        ['Client', 'HYPERGRID — Institut für digitale Kultur, Berlin'],
+        ['Client', 'Fictional institute — HYPERGRID, Berlin'],
         ['Year', '2026'],
         ['Role', 'Identity, art direction, type system, wayfinding, front-end'],
         ['Deliverables', 'Poster series, night programme, wayfinding system, 96-page brand book, 48 pictograms, 12-column grid']
@@ -335,9 +363,9 @@
         'Wrote the plates as a dependency-free front-end, with depth-reactive layers, motion cues and a reduced-motion fallback.'
       ],
       results: [
-        ['41%', 'More footfall in opening week'],
-        ['2×', 'Poster shop sold out'],
-        ['96 pp', 'Brand book, done properly']
+        ['1 grid', '12 columns holding four plates together'],
+        ['5 colours', 'Ink, bone, signal, acid and lilac'],
+        ['96 pp', 'Brand book built as one system']
       ]
     },
     vektor: {
@@ -345,7 +373,7 @@
       title: 'VEKTOR',
       tagline: '48 hours of motion & street culture.',
       facts: [
-        ['Client', 'VEKTOR Festival — Kreuzberg, Berlin'],
+        ['Client', 'Fictional festival — VEKTOR, Kreuzberg, Berlin'],
         ['Year', '2026'],
         ['Role', 'Art direction, motion design, creative development'],
         ['Stack', 'GSAP 3 (timeline, ScrollTrigger, MotionPath) + Motion 12 / Framer, SVG, CSS']
@@ -358,9 +386,9 @@
         'Made the wall physical: Motion (Framer) springs drive the draggable stickers, spray bursts, the pointer-reactive ghost word and every button press.'
       ],
       results: [
-        ['9,000', 'Tickets in 72 hours'],
-        ['14 hrs', 'Wall ran daily without a dropped frame'],
-        ['3 acts', '24s loop, two engines, one wall']
+        ['3 acts', 'Tag, rhythm, city — one 24s loop'],
+        ['2 engines', 'GSAP timelines plus Motion springs'],
+        ['1 wall', 'Playable, draggable and scrubbable']
       ]
     },
     unsupervised: {
@@ -381,9 +409,9 @@
         'Sized every piece with CSS container queries, so one composition holds from a 280px poster to a full-bleed screen.'
       ],
       results: [
-        ['∞', 'Posters, one rule'],
-        ['0', 'Humans in the loop'],
-        ['1', 'Rule: it has to feel something']
+        ['∞', 'Posters from one rule set'],
+        ['4', 'Moods around one chaos dial'],
+        ['1', 'Rule: the machine has to feel something']
       ]
     },
     tarmac: {
@@ -391,22 +419,22 @@
       title: 'TARMAC',
       tagline: 'Drop-day energy, without the crash.',
       facts: [
-        ['Client', 'TARMAC — Berlin'],
+        ['Client', 'Self-initiated concept — Berlin'],
         ['Year', '2026'],
         ['Role', 'UX / UI, art direction, front-end'],
         ['Stack', 'Headless Shopify, vanilla JS']
       ],
-      brief: 'TARMAC drops four pieces at a time and sells out in minutes. Their old store looked like every other Shopify theme and buckled every Friday at 18:00. They asked for a store that feels like an event and a checkout that survives one.',
+      brief: 'TARMAC is a self-initiated concept for a streetwear label that drops four pieces at a time. I wanted to design the whole ritual around a drop — the teaser, the queue, the cart — and build a storefront that feels like an event rather than a catalogue.',
       did: [
-        'Rebuilt the storefront around drop windows instead of a permanent catalogue.',
-        'Designed product pages that lead with fabric, fit and attitude. Fewer carousels, more proof.',
-        'Built a queue-aware cart and a one-screen checkout on headless Shopify.',
+        'Built the storefront around drop windows instead of a permanent catalogue, with a ticket-style RSVP for each release.',
+        'Designed product cards that lead with fabric, fit and attitude. Fewer carousels, more proof.',
+        'Prototyped a queue-aware cart and a one-screen checkout on headless Shopify.',
         'Wrote a small motion system for launch days: hazard tape, countdowns and the odd red flash.'
       ],
       results: [
-        ['+164%', 'Drop-day conversion'],
-        ['0.9s', 'Largest contentful paint'],
-        ['−38%', 'Checkout drop-off']
+        ['4 drops', 'One release window at a time'],
+        ['16:10', 'Card art built in CSS, no stock imagery'],
+        ['1 screen', 'Concept checkout, no detours']
       ]
     },
     nightshift: {
@@ -414,22 +442,22 @@
       title: 'NIGHTSHIFT',
       tagline: "It's 1am. Where do you actually go?",
       facts: [
-        ['Client', 'Independent — Berlin'],
+        ['Client', 'Concept project — Berlin'],
         ['Year', '2026'],
         ['Role', 'Product design, prototyping, design system'],
         ['Platform', 'iOS — SwiftUI']
       ],
-      brief: "Most nightlife apps are event listings with a map bolted on. They tell you what's on, not whether it's worth crossing town for. Nightshift answers one question quickly: where should I go right now?",
+      brief: "Most nightlife apps are event listings with a map bolted on. They tell you what's on, not whether it's worth crossing town for. Nightshift is a concept that answers one question quickly: where should I go right now?",
       did: [
-        'Ran diary studies with 14 club-goers and door staff across Berlin.',
-        'Designed a live map that weighs rooms, queues, walk time and music policy.',
+        'Mapped the decision down to four signals: rooms open, queue, walk time and music policy.',
+        'Designed a live map that weighs those signals and points at one room, not twelve.',
         'Built a dark-first interface that stays readable in a club at 3am.',
         'Prototyped a SwiftUI component library and handed over tokens and motion specs.'
       ],
       results: [
-        ['4.8★', 'App Store rating'],
-        ['12 min', 'Median time to decide'],
-        ['62%', 'Week-6 retention']
+        ['4 signals', 'Rooms, queue, walk time, music'],
+        ['3am', 'Dark-first type, designed for the club'],
+        ['1 tap', 'Concept path from open room to door']
       ]
     },
     flux: {
@@ -437,22 +465,22 @@
       title: 'FLUX FOUNDRY',
       tagline: 'A typeface you can play like an instrument.',
       facts: [
-        ['Client', 'Flux Foundry — Berlin'],
+        ['Client', 'Fictional foundry — Berlin'],
         ['Year', '2025'],
         ['Role', 'Art direction, interaction, creative development'],
         ['Stack', 'Variable fonts, WebGL, vanilla JS']
       ],
-      brief: 'Flux Foundry was about to release a variable grotesk with a huge range of weight and width. A static specimen page would flatten that story. They wanted a launch site where you could feel the range within three seconds of landing.',
+      brief: 'Flux Foundry is a fictional variable grotesk with a huge range of weight and width. A static specimen page would flatten that story, so I built a launch site where you can feel the range within three seconds of landing.',
       did: [
         'Art-directed the launch around a single morphing "Aa" glyph.',
         'Built a live type tester that maps cursor position to weight and width axes.',
         'Designed a specimen system that works as a poster, a grid and a website.',
-        'Shipped it as a fully static front-end with self-hosted fonts and no dependencies.'
+        'Built it as a static front-end with self-hosted fonts and no runtime dependencies.'
       ],
       results: [
-        ['3.2M', 'Specimen views in launch month'],
-        ['18k', 'Trial font downloads'],
-        ['SOTD', 'Awwwards, September 2025']
+        ['100–900', 'Weight axis, mapped to the cursor'],
+        ['2 axes', 'Weight and slant on one specimen'],
+        ['0 libs', 'Static front-end, self-hosted fonts']
       ]
     },
     nachtlinie: {
@@ -460,22 +488,22 @@
       title: 'NACHTLINIE',
       tagline: 'Berlin after midnight, finally legible.',
       facts: [
-        ['Client', 'Nachtlinie / Transit lab — Berlin'],
+        ['Client', 'Fictional service — Berlin'],
         ['Year', '2025'],
         ['Role', 'Service design, UI, motion, React Native'],
         ['Platform', 'iOS & Android']
       ],
       brief: "Berlin's night buses keep running while the U-Bahn sleeps, but the information around them is scattered across PDFs, old signs and luck. Nachtlinie is a concept service that pulls the night network into one calm, live interface.",
       did: [
-        'Mapped 14 night lines and redrew the route diagram so you can read it at a glance.',
+        'Redrew the night network as one diagram you can read at a glance.',
         'Designed a live departure board that puts the next bus first, not the whole timetable.',
         'Built a mobile ticket that works offline for stations with no signal.',
-        'Tested legibility with night-shift workers and people heading home from clubs.'
+        'Kept the type legible at 3am: high contrast, big numbers, no decoration.'
       ],
       results: [
-        ['14', 'Night lines live'],
-        ['03 min', 'Average wait surfaced'],
-        ['92%', 'Test users found a route unaided']
+        ['14 lines', 'One diagram, one glance'],
+        ['03 min', 'Next-bus-first board'],
+        ['Offline', 'Ticket that survives no signal']
       ]
     }
   };
@@ -483,13 +511,98 @@
   var caseModal = $('#caseModal');
   var caseClose = $('#caseClose');
   var caseScroll = $('#caseScroll');
+  var caseProgress = $('#caseProgress');
   var caseIdx = 0;
   var caseOpen = false;
   var lastFocus = null;
+  var morphGhost = null;
+  var morphToken = 0;
+
+  function clearMorph() {
+    morphToken++;
+    if (morphGhost && morphGhost.parentNode) morphGhost.parentNode.removeChild(morphGhost);
+    morphGhost = null;
+    if (caseModal) caseModal.classList.remove('is-morphing');
+  }
+
+  function revealCase(instantArt) {
+    if (!caseModal) return;
+    caseModal.classList.remove('is-revealed');
+    caseModal.classList.toggle('has-morphed', !!instantArt);
+    void caseModal.offsetWidth;
+    caseModal.classList.add('is-revealed');
+  }
+
+  /* Where the artwork lives outside the modal — used as the flight origin */
+  function sourceArtFor(id) {
+    if (archiveArt[id]) return $('.arch__card .art[data-art="' + archiveArt[id] + '"]');
+    var section = $('#project-' + id);
+    if (!section) return null;
+    var sel = id === 'hypergrid' ? '.hg-stage' : id === 'vektor' ? '.vk-wall' : id === 'unsupervised' ? '.us-stage' : null;
+    return sel ? $(sel, section) : null;
+  }
+
+  function runCaseMorph(id, done) {
+    var src = sourceArtFor(id);
+    var target = $('#caseArt');
+    if (!src || !target) { done(); return; }
+    var sr = src.getBoundingClientRect();
+    var tr = target.getBoundingClientRect();
+    if (sr.width < 20 || sr.height < 20 || tr.width < 20 || tr.height < 20) { done(); return; }
+
+    /* Fly a copy of the modal artwork, laid out at its final size, then scale it
+       down to the clicked card and back up. The landing is pixel-identical. */
+    var artClone = (target.firstElementChild || src).cloneNode(true);
+    artClone.removeAttribute('data-tilt');
+    artClone.removeAttribute('data-flux');
+    artClone.removeAttribute('aria-label');
+    artClone.removeAttribute('data-art');
+    artClone.querySelectorAll('.liquid-reveal').forEach(function (el) { el.remove(); });
+    artClone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+
+    var ghost = doc.createElement('div');
+    ghost.className = 'case__art case-morph';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.cssText =
+      'position:fixed;left:' + tr.left + 'px;top:' + tr.top + 'px;' +
+      'width:' + tr.width + 'px;height:' + tr.height + 'px;margin:0;' +
+      'z-index:650;pointer-events:none;transform-origin:0 0;' +
+      'overflow:hidden;will-change:transform;';
+    ghost.appendChild(artClone);
+    doc.body.appendChild(ghost);
+    morphGhost = ghost;
+
+    var dx = sr.left - tr.left;
+    var dy = sr.top - tr.top;
+    var sx = sr.width / tr.width;
+    var sy = sr.height / tr.height;
+    var token = morphToken;
+    var finished = false;
+
+    function finish() {
+      if (finished || token !== morphToken) return;
+      finished = true;
+      clearMorph();
+      done(true);
+    }
+
+    if (typeof ghost.animate === 'function') {
+      var anim = ghost.animate([
+        { transform: 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + sx + ',' + sy + ')', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        { transform: 'translate3d(0,0,0) scale(1,1)' }
+      ], { duration: 780, fill: 'forwards' });
+      anim.onfinish = finish;
+      anim.oncancel = finish;
+      window.setTimeout(finish, 1000);
+    } else {
+      finish();
+    }
+  }
 
   function fillCase(id) {
     var c = CASES[id];
     if (!c || !caseModal) return;
+    if (caseProgress) caseProgress.style.transform = 'scaleX(0)';
     $('#caseIndex').textContent = 'Case ' + pad2(caseIdx + 1) + ' / ' + pad2(CASE_ORDER.length);
     $('#caseSector').textContent = c.sector;
     $('#caseTitle').textContent = c.title;
@@ -596,17 +709,32 @@
     doc.querySelectorAll('.liquid-reveal.is-on').forEach(function (el) { el.classList.remove('is-on'); });
     fillCase(id);
     caseOpen = true;
+    caseModal.classList.remove('is-revealed', 'has-morphed');
     caseModal.classList.add('is-open');
     caseModal.setAttribute('aria-hidden', 'false');
     body.classList.add('modal-open');
     if (caseScroll) caseScroll.scrollTop = 0;
+    if (caseProgress) caseProgress.style.transform = 'scaleX(0)';
+
+    var canMorph = !reducedMotion && finePointer.matches && !window.matchMedia('(max-width: 860px)').matches;
+    if (canMorph) {
+      caseModal.classList.add('is-morphing');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          runCaseMorph(id, revealCase);
+        });
+      });
+    } else {
+      revealCase();
+    }
     window.setTimeout(function () { if (caseClose) caseClose.focus({ preventScroll: true }); }, 90);
   }
 
   function closeCase() {
     if (!caseOpen || !caseModal) return;
     caseOpen = false;
-    caseModal.classList.remove('is-open');
+    clearMorph();
+    caseModal.classList.remove('is-open', 'is-revealed', 'is-morphing', 'has-morphed');
     caseModal.setAttribute('aria-hidden', 'true');
     body.classList.remove('modal-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -624,9 +752,19 @@
       caseNext.addEventListener('click', function () {
         var nextId = CASE_ORDER[(caseIdx + 1) % CASE_ORDER.length];
         caseIdx = CASE_ORDER.indexOf(nextId);
+        clearMorph();
         fillCase(nextId);
         if (caseScroll) caseScroll.scrollTop = 0;
+        if (caseProgress) caseProgress.style.transform = 'scaleX(0)';
+        revealCase();
       });
+    }
+    if (caseScroll && caseProgress) {
+      caseScroll.addEventListener('scroll', function () {
+        var max = caseScroll.scrollHeight - caseScroll.clientHeight;
+        var p = max > 0 ? clamp(caseScroll.scrollTop / max, 0, 1) : 0;
+        caseProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      }, { passive: true });
     }
   }
 
@@ -635,7 +773,7 @@
     var btn = $('#copyEmail');
     var label = $('#copyEmailLabel');
     if (!btn || !label) return;
-    var email = 'hello@anubhav.studio';
+    var email = 'anubhavsn7@gmail.com';
     var original = label.textContent;
     var timer = null;
     btn.addEventListener('click', function () {

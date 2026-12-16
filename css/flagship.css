@@ -1262,7 +1262,13 @@
   margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
 }
 .arch__meta-l { display: flex; align-items: baseline; gap: 12px; }
-.arch__idx { font-family: var(--font-m); font-weight: 500; font-size: 9.5px; letter-spacing: 0.12em; color: var(--red); }
+.arch__idx {
+  padding: 2px 4px; margin-left: -4px;
+  font-family: var(--font-m); font-weight: 500; font-size: 9.5px; letter-spacing: 0.12em; color: var(--red);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.arch__card:hover .arch__idx,
+.arch__card:focus-within .arch__idx { background: var(--red); color: var(--ink); }
 .arch__meta h4 {
   font-family: var(--font-d); font-weight: 800;
   font-size: clamp(1.7rem, 2.5vw, 2.5rem); line-height: 0.9; letter-spacing: 0.02em;

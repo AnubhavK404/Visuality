@@ -680,6 +680,61 @@ body.modal-open #fluid { opacity: 0.12; }
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 .case__close:hover { background: var(--red); border-color: var(--red); color: var(--ink); }
+.case__bar { position: relative; }
+.case__progress {
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--red);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 0.12s linear;
+  pointer-events: none;
+}
+
+/* Opening choreography: the artwork flies from the card into the modal */
+.case.is-morphing .case__panel { transition: none; transform: none; }
+.case.is-morphing .case__backdrop { transition: none; opacity: 1; }
+.case.is-morphing .case__art > *,
+.case.is-morphing .case__intro,
+.case.is-morphing .case__body,
+.case.is-morphing .case__next { opacity: 0 !important; }
+.case-morph {
+  border-radius: 2px;
+  box-shadow: 0 50px 140px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 46, 31, 0.5);
+  will-change: transform, opacity;
+}
+
+/* Content settles in behind the artwork instead of appearing all at once */
+.case.is-revealed .case__intro > *,
+.case.is-revealed .case__facts > div,
+.case.is-revealed .case__copy > *,
+.case.is-revealed .case__results .case__result,
+.case.is-revealed .case__next > * {
+  animation: caseRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.case.is-revealed .case__intro > *:nth-child(2) { animation-delay: 0.08s; }
+.case.is-revealed .case__facts > div:nth-child(2),
+.case.is-revealed .case__results .case__result:nth-child(2) { animation-delay: 0.07s; }
+.case.is-revealed .case__facts > div:nth-child(3),
+.case.is-revealed .case__results .case__result:nth-child(3) { animation-delay: 0.14s; }
+.case.is-revealed .case__facts > div:nth-child(4) { animation-delay: 0.21s; }
+.case.is-revealed .case__copy > h3 + p { animation-delay: 0.05s; }
+.case.is-revealed .case__copy > h3:nth-of-type(2) { animation-delay: 0.1s; }
+.case.is-revealed .case__copy > ul { animation-delay: 0.15s; }
+.case.is-revealed .case__next > *:nth-child(2) { animation-delay: 0.08s; }
+@keyframes caseRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.case.is-revealed:not(.has-morphed) .case__art > * { animation: caseArtIn 0.45s ease both; }
+@keyframes caseArtIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .case.is-revealed .case__intro > *,
+  .case.is-revealed .case__facts > div,
+  .case.is-revealed .case__copy > *,
+  .case.is-revealed .case__results .case__result,
+  .case.is-revealed .case__next > * { animation: none !important; }
+  .case.is-revealed .case__art > * { animation: none !important; }
+  .case__progress { transition: none; }
+}
 .case__scroll {
   flex: 1;
   overflow-y: auto;
