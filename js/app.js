@@ -318,14 +318,14 @@
   var CASE_ORDER = ['hypergrid', 'vektor', 'unsupervised', 'tarmac', 'nightshift', 'flux', 'nachtlinie'];
   var CASES = {
     hypergrid: {
-      sector: 'Visual identity / Culture',
+      sector: 'Visual identity / Design system',
       title: 'HYPERGRID',
       tagline: 'A museum for the digitally unnatural.',
       facts: [
         ['Client', 'HYPERGRID — Institut für digitale Kultur, Berlin'],
         ['Year', '2026'],
         ['Role', 'Identity, art direction, type system, wayfinding, front-end'],
-        ['Deliverables', '3 poster series, 96-page brand book, 48 pictograms, motion kit']
+        ['Deliverables', 'Poster series, night programme, wayfinding system, 96-page brand book, 48 pictograms, 12-column grid']
       ],
       brief: 'HYPERGRID is a fictional institute for digital culture in Berlin. It needed one identity that could carry a manifesto poster, a night programme, a wayfinding system and a 96-page brand book without looking like four different studios had a go at it. The rule from day one: one grid, five colours, and no boring spreads.',
       did: [
@@ -364,7 +364,7 @@
       ]
     },
     unsupervised: {
-      sector: 'Self-initiated / Generative design',
+      sector: 'Generative design',
       title: 'UNSUPERVISED',
       tagline: 'No brief. No client. No human hand.',
       facts: [
@@ -387,7 +387,7 @@
       ]
     },
     tarmac: {
-      sector: 'Streetwear / DTC commerce',
+      sector: 'Headless Shopify / Commerce',
       title: 'TARMAC',
       tagline: 'Drop-day energy, without the crash.',
       facts: [
@@ -410,7 +410,7 @@
       ]
     },
     nightshift: {
-      sector: 'Nightlife / Consumer app',
+      sector: 'iOS / SwiftUI',
       title: 'NIGHTSHIFT',
       tagline: "It's 1am. Where do you actually go?",
       facts: [
@@ -433,7 +433,7 @@
       ]
     },
     flux: {
-      sector: 'Type / Culture',
+      sector: 'Creative development / Typography',
       title: 'FLUX FOUNDRY',
       tagline: 'A typeface you can play like an instrument.',
       facts: [
@@ -456,7 +456,7 @@
       ]
     },
     nachtlinie: {
-      sector: 'Civic / Night transit',
+      sector: 'React Native / Service design',
       title: 'NACHTLINIE',
       tagline: 'Berlin after midnight, finally legible.',
       facts: [
