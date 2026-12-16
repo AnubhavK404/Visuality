@@ -287,10 +287,9 @@
         var lo = Math.max(fMin, x - reach);
         var hi = Math.min(fMax, x + reach);
         var txw = lo <= hi ? clamp(x, lo, hi) : clamp(x, fMin, fMax);
-        /* Dodge the cursor: headline glides to the roomier half (hysteresis stops flicker) */
+        /* Dodge the cursor: headline glides to the roomier half (soft hysteresis) */
         if (st.side === 0) st.side = y < rect.height * 0.5 ? 1 : -1;
-        else if (st.side === 1 && y > rect.height * 0.58) st.side = -1;
-        else if (st.side === -1 && y < rect.height * 0.42) st.side = 1;
+        else { var ny = y / rect.height; if (st.side > 0 && ny > 0.58) st.side = -1; if (st.side < 0 && ny < 0.42) st.side = 1; }
         var off = clamp(r * 0.4, 62, 108);
         var twy = off * st.side;
         if (!st.on || st.r < 1) {
@@ -320,10 +319,10 @@
         var dt = st.last ? Math.min(48, t - st.last) : 16.7;
         st.last = t;
         /* frame-rate independent easing: same feel at 60 / 120 / 144 Hz */
-        var kBlob = 1 - Math.exp(-dt / 70);
-        var kDrop = 1 - Math.exp(-dt / 150);
-        var kRad = 1 - Math.exp(-dt / 115);
-        var kTit = 1 - Math.exp(-dt / 60);
+        var kBlob = 1 - Math.exp(-dt / 68);
+        var kDrop = 1 - Math.exp(-dt / 145);
+        var kRad = 1 - Math.exp(-dt / 110);
+        var kTit = 1 - Math.exp(-dt / 58);
         st.x += (st.tx - st.x) * kBlob;
         st.y += (st.ty - st.y) * kBlob;
         st.dx += (st.x - st.dx) * kDrop;
@@ -336,10 +335,11 @@
         /* squash & stretch along pointer velocity — settles to a perfect circle at rest */
         var vx = st.tx - st.x;
         var vy = st.ty - st.y;
-        var sx = Math.min(1, Math.abs(vx) / 180);
-        var sy = Math.min(1, Math.abs(vy) / 180);
-        var rx = st.r * (1 + 0.16 * sx - 0.06 * sy);
-        var ry = st.r * (1 + 0.16 * sy - 0.06 * sx);
+        var speed = Math.max(0.1, Math.sqrt(vx * vx + vy * vy));
+        var sx = Math.min(0.3, speed / 250);
+        var sy = Math.min(0.3, speed / 300);
+        var rx = st.r * (1 + 0.22 * sx - 0.12 * sy);
+        var ry = st.r * (1 + 0.22 * sy - 0.12 * sx);
 
         var s = layer.style;
         s.setProperty('--lx', st.x.toFixed(1) + 'px');
@@ -352,11 +352,11 @@
         s.setProperty('--dy', st.dy.toFixed(1) + 'px');
         s.setProperty('--dr', Math.max(0, st.dr).toFixed(1) + 'px');
 
-        var settling = Math.abs(st.tx - st.x) > 0.2 || Math.abs(st.ty - st.y) > 0.2 ||
-          Math.abs(st.x - st.dx) > 0.25 || Math.abs(st.y - st.dy) > 0.25 ||
-          Math.abs(st.tr - st.r) > 0.25 || Math.abs(st.tdr - st.dr) > 0.25 ||
-          Math.abs(st.twx - st.wx) > 0.25 || Math.abs(st.twy - st.wy) > 0.25;
-        if ((st.on && st.r > 0.4) || settling) kick();
+        var settling = Math.abs(st.tx - st.x) > 0.15 || Math.abs(st.ty - st.y) > 0.15 ||
+          Math.abs(st.x - st.dx) > 0.2 || Math.abs(st.y - st.dy) > 0.2 ||
+          Math.abs(st.tr - st.r) > 0.2 || Math.abs(st.tdr - st.dr) > 0.2 ||
+          Math.abs(st.twx - st.wx) > 0.15 || Math.abs(st.twy - st.wy) > 0.15;
+        if ((st.on && st.r > 0.3) || settling) kick();
       }
 
       host.addEventListener('pointerenter', enter);
