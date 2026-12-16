@@ -208,153 +208,199 @@
   })();
 
   /* ============================================================
-     B. Liquid cursor reveal — hero poster only
+     B. Liquid cursor lens — hero poster only
+     A pointer-momentum chain rendered as six soft mask layers, so
+     their union reads as one fused liquid form with a tapered tail.
+     The ink bleed is fused by the #liquid-goo SVG filter; the hidden
+     composition sits behind the mask with a small opposing parallax.
      ============================================================ */
   (function initLiquidReveals() {
     if (!fine) return;
 
-    var data = {
-      poster: { word: 'NIGHT<br>SHIFT', sub: 'ABOUT BLANK / OXI / 23:00' }
-    };
+    var posterInner = $('#heroPosterInner');
+    if (!posterInner) return;
 
-    function build(skin, poster) {
-      var layer = doc.createElement('div');
-      layer.className = 'liquid-reveal' + (poster ? ' liquid-reveal--poster' : '');
-      layer.setAttribute('data-liquid', skin);
-      layer.setAttribute('aria-hidden', 'true');
-      layer.innerHTML =
-        '<div class="liquid-reveal__world">' +
-          '<div class="liquid-reveal__blob"></div>' +
-          '<div class="liquid-reveal__drop"></div>' +
-        '</div>' +
-        '<div class="liquid-reveal__title-mask">' +
-          '<div class="liquid-reveal__title">' +
-            '<span class="liquid-reveal__word">' + data[skin].word + '</span>' +
-            '<span class="liquid-reveal__sub">' + data[skin].sub + '</span>' +
+    var NB = 6;
+    var layer = doc.createElement('div');
+    layer.className = 'liquid-reveal liquid-reveal--poster';
+    layer.setAttribute('data-liquid', 'poster');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML =
+      '<div class="liquid-reveal__halo"><i></i><i></i><i></i><i></i></div>' +
+      '<div class="liquid-reveal__world">' +
+        '<div class="liquid-reveal__field"></div>' +
+        '<div class="liquid-reveal__grid"></div>' +
+        '<div class="liquid-reveal__inner">' +
+          '<span class="liquid-reveal__index">NS-02 / 23:00</span>' +
+          '<div class="liquid-reveal__type">' +
+            '<span class="liquid-reveal__eyebrow">After hours / Berlin</span>' +
+            '<span class="liquid-reveal__word">Night<br>Shift</span>' +
+            '<span class="liquid-reveal__sub">About Blank / OXI / 23:00</span>' +
           '</div>' +
-        '</div>';
-      return layer;
+          '<span class="liquid-reveal__coord">52.50&deg;N 13.40&deg;E</span>' +
+        '</div>' +
+        '<div class="liquid-reveal__gloss"></div>' +
+      '</div>' +
+      '<span class="liquid-reveal__splash"></span>';
+    posterInner.appendChild(layer);
+
+    var host = posterInner.closest('.hero__poster') || posterInner;
+    var style = layer.style;
+    var rect = null;
+    var pts = [];
+    var i;
+    for (i = 0; i < NB; i++) pts.push({ x: 0, y: 0 });
+    var target = { x: 0, y: 0 };
+    var prev = { x: 0, y: 0 };
+    var radius = 0;
+    var radiusV = 0;
+    var radiusTarget = 0;
+    var baseR = 112;
+    var speed = 0;
+    var wob = 0;
+    var on = false;
+    var raf = 0;
+    var last = 0;
+
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function ease(dt, tau) { return 1 - Math.exp(-dt / tau); }
+
+    function measure() { rect = layer.getBoundingClientRect(); }
+
+    function place(x, y) {
+      for (var n = 0; n < NB; n++) { pts[n].x = x; pts[n].y = y; }
+      prev.x = x;
+      prev.y = y;
     }
 
-    var items = [];
-
-    var posterInner = $('.hero-poster__inner');
-    if (posterInner) {
-      var pl = build('poster', true);
-      posterInner.appendChild(pl);
-      items.push({ host: posterInner.closest('.hero__poster') || posterInner, layer: pl });
+    function kick() {
+      if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
     }
 
-    items.forEach(function (item) {
-      var host = item.host;
-      var layer = item.layer;
-      var titleEl = layer.querySelector('.liquid-reveal__title');
-      var st = {
-        x: 0, y: 0, tx: 0, ty: 0,
-        dx: 0, dy: 0,
-        wx: 0, wy: 0, twx: 0, twy: 0,
-        r: 0, tr: 0, dr: 0, tdr: 0,
-        side: 0, on: false, raf: 0, last: 0
-      };
+    function move(e) {
+      measure();
+      if (!rect.width) return;
+      var x = clamp(e.clientX - rect.left, 0, rect.width);
+      var y = clamp(e.clientY - rect.top, 0, rect.height);
+      if (!on) place(x, y);
+      target.x = x;
+      target.y = y;
+      kick();
+    }
 
-      function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-      function kick() {
-        if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(tick); }
+    function enter(e) {
+      on = true;
+      measure();
+      baseR = clamp(Math.min(rect.width, rect.height) * 0.34, 72, 126);
+      radiusTarget = baseR;
+      place(clamp(e.clientX - rect.left, 0, rect.width), clamp(e.clientY - rect.top, 0, rect.height));
+      layer.classList.add('is-on');
+      move(e);
+    }
+
+    function leave() {
+      on = false;
+      radiusTarget = 0;
+      kick();
+    }
+
+    function splash(e) {
+      measure();
+      var x = clamp(e.clientX - rect.left, 0, rect.width);
+      var y = clamp(e.clientY - rect.top, 0, rect.height);
+      style.setProperty('--sx', x.toFixed(0) + 'px');
+      style.setProperty('--sy', y.toFixed(0) + 'px');
+      layer.classList.remove('is-splash');
+      void layer.offsetWidth;
+      layer.classList.add('is-splash');
+      radiusV += 2.4;
+      kick();
+    }
+
+    function tick(now) {
+      raf = 0;
+      var t = now || performance.now();
+      var dt = last ? Math.min(50, t - last) : 16.7;
+      last = t;
+
+      /* the head chases the pointer; every tail sample chases the one before */
+      var kHead = ease(dt, 42);
+      pts[0].x += (target.x - pts[0].x) * kHead;
+      pts[0].y += (target.y - pts[0].y) * kHead;
+      for (var n = 1; n < NB; n++) {
+        var k = ease(dt, 30 + n * 20);
+        pts[n].x += (pts[n - 1].x - pts[n].x) * k;
+        pts[n].y += (pts[n - 1].y - pts[n].y) * k;
       }
 
-      function move(e) {
-        var rect = layer.getBoundingClientRect();
-        var x = clamp(e.clientX - rect.left, 0, rect.width);
-        var y = clamp(e.clientY - rect.top, 0, rect.height);
-        var base = Math.min(rect.width, rect.height);
-        var r = clamp(base * 0.62, 120, 280);
-        /* Headline stays inside both the frame and the blob */
-        var half = (titleEl ? titleEl.offsetWidth : 0) / 2 + 18;
-        var fMin = Math.min(half, rect.width / 2);
-        var fMax = Math.max(rect.width - half, rect.width / 2);
-        var reach = r * 0.84 - half;
-        var lo = Math.max(fMin, x - reach);
-        var hi = Math.min(fMax, x + reach);
-        var txw = lo <= hi ? clamp(x, lo, hi) : clamp(x, fMin, fMax);
-        /* Dodge the cursor: headline glides to the roomier half (soft hysteresis) */
-        if (st.side === 0) st.side = y < rect.height * 0.5 ? 1 : -1;
-        else { var ny = y / rect.height; if (st.side > 0 && ny > 0.58) st.side = -1; if (st.side < 0 && ny < 0.42) st.side = 1; }
-        var off = clamp(r * 0.4, 62, 108);
-        var twy = off * st.side;
-        if (!st.on || st.r < 1) {
-          /* first contact: seed blob, droplet and headline at the pointer */
-          st.x = x; st.y = y; st.dx = x; st.dy = y;
-          st.wx = txw; st.wy = twy;
+      /* grow / shrink with a touch of spring overshoot */
+      var steps = Math.min(3, Math.max(1, Math.round(dt / 16.7)));
+      for (var s = 0; s < steps; s++) {
+        radiusV = (radiusV + (radiusTarget - radius) * 0.16) * 0.78;
+        radius = Math.max(0, radius + radiusV);
+      }
+
+      /* pointer momentum drives stretch and surface wobble */
+      var mvx = pts[0].x - prev.x;
+      var mvy = pts[0].y - prev.y;
+      prev.x = pts[0].x;
+      prev.y = pts[0].y;
+      speed += (Math.sqrt(mvx * mvx + mvy * mvy) - speed) * ease(dt, 90);
+
+      wob += dt * 0.006;
+      var stretch = clamp(speed / 26, 0, 1);
+      var wobble = 1 + (Math.sin(wob * 2.3) * 0.022 + Math.sin(wob * 3.7 + 1.3) * 0.016) * (0.25 + stretch);
+
+      for (n = 0; n < NB; n++) {
+        var taper = n === 0 ? 1 : Math.max(0.16, 0.84 - (n - 1) * 0.13);
+        var r = Math.max(0.5, radius * taper * wobble);
+        if (n === 0) {
+          style.setProperty('--b0x', pts[0].x.toFixed(1) + 'px');
+          style.setProperty('--b0y', pts[0].y.toFixed(1) + 'px');
+          style.setProperty('--b0rx', (r * (1 + 0.16 * stretch)).toFixed(1) + 'px');
+          style.setProperty('--b0ry', (r * (1 - 0.1 * stretch)).toFixed(1) + 'px');
+        } else {
+          style.setProperty('--b' + n + 'x', pts[n].x.toFixed(1) + 'px');
+          style.setProperty('--b' + n + 'y', pts[n].y.toFixed(1) + 'px');
+          style.setProperty('--b' + n + 'r', r.toFixed(1) + 'px');
         }
-        st.tx = x; st.ty = y; st.tr = r; st.tdr = r * 0.34;
-        st.twx = txw; st.twy = twy;
-        kick();
-      }
-      function enter(e) {
-        st.on = true;
-        st.side = 0;
-        layer.classList.add('is-on');
-        move(e);
-      }
-      function leave() {
-        st.on = false;
-        st.tr = 0; st.tdr = 0;
-        layer.classList.remove('is-on');
-        kick();
-      }
-      function tick(now) {
-        st.raf = 0;
-        var t = now || performance.now();
-        var dt = st.last ? Math.min(48, t - st.last) : 16.7;
-        st.last = t;
-        /* frame-rate independent easing: same feel at 60 / 120 / 144 Hz */
-        var kBlob = 1 - Math.exp(-dt / 68);
-        var kDrop = 1 - Math.exp(-dt / 145);
-        var kRad = 1 - Math.exp(-dt / 110);
-        var kTit = 1 - Math.exp(-dt / 58);
-        st.x += (st.tx - st.x) * kBlob;
-        st.y += (st.ty - st.y) * kBlob;
-        st.dx += (st.x - st.dx) * kDrop;
-        st.dy += (st.y - st.dy) * kDrop;
-        st.r += (st.tr - st.r) * kRad;
-        st.dr += (st.tdr - st.dr) * kRad;
-        st.wx += (st.twx - st.wx) * kTit;
-        st.wy += (st.twy - st.wy) * kTit;
-
-        /* squash & stretch along pointer velocity — settles to a perfect circle at rest */
-        var vx = st.tx - st.x;
-        var vy = st.ty - st.y;
-        var speed = Math.max(0.1, Math.sqrt(vx * vx + vy * vy));
-        var sx = Math.min(0.3, speed / 250);
-        var sy = Math.min(0.3, speed / 300);
-        var rx = st.r * (1 + 0.22 * sx - 0.12 * sy);
-        var ry = st.r * (1 + 0.22 * sy - 0.12 * sx);
-
-        var s = layer.style;
-        s.setProperty('--lx', st.x.toFixed(1) + 'px');
-        s.setProperty('--ly', st.y.toFixed(1) + 'px');
-        s.setProperty('--lwx', st.wx.toFixed(1) + 'px');
-        s.setProperty('--lwy', st.wy.toFixed(1) + 'px');
-        s.setProperty('--lrx', rx.toFixed(1) + 'px');
-        s.setProperty('--lry', ry.toFixed(1) + 'px');
-        s.setProperty('--dx', st.dx.toFixed(1) + 'px');
-        s.setProperty('--dy', st.dy.toFixed(1) + 'px');
-        s.setProperty('--dr', Math.max(0, st.dr).toFixed(1) + 'px');
-
-        var settling = Math.abs(st.tx - st.x) > 0.15 || Math.abs(st.ty - st.y) > 0.15 ||
-          Math.abs(st.x - st.dx) > 0.2 || Math.abs(st.y - st.dy) > 0.2 ||
-          Math.abs(st.tr - st.r) > 0.2 || Math.abs(st.tdr - st.dr) > 0.2 ||
-          Math.abs(st.twx - st.wx) > 0.15 || Math.abs(st.twy - st.wy) > 0.15;
-        if ((st.on && st.r > 0.3) || settling) kick();
       }
 
-      host.addEventListener('pointerenter', enter);
-      host.addEventListener('pointermove', move);
-      host.addEventListener('pointerleave', leave);
-      host.addEventListener('pointercancel', leave);
-      /* clicking opens the case modal: dissolve the reveal so it never lingers under or after it */
-      host.addEventListener('pointerdown', leave);
-    });
+      /* two satellites orbit the head so the rim never reads as a clean circle */
+      var orbit = radius * 0.94;
+      var sat = Math.max(0.5, radius * 0.26);
+      var ang = wob * 0.8;
+      for (var q = 0; q < 2; q++) {
+        var a = ang + q * 2.6;
+        style.setProperty('--b' + (6 + q) + 'x', (pts[0].x + Math.cos(a) * orbit).toFixed(1) + 'px');
+        style.setProperty('--b' + (6 + q) + 'y', (pts[0].y + Math.sin(a) * orbit * 0.92).toFixed(1) + 'px');
+        style.setProperty('--b' + (6 + q) + 'r', sat.toFixed(1) + 'px');
+      }
+      var rw = Math.max(1, rect ? rect.width : 1);
+      var rh = Math.max(1, rect ? rect.height : 1);
+      style.setProperty('--ppx', (-(pts[0].x / rw - 0.5) * 12).toFixed(1) + 'px');
+      style.setProperty('--ppy', (-(pts[0].y / rh - 0.5) * 12).toFixed(1) + 'px');
+
+      var settled =
+        Math.abs(target.x - pts[0].x) < 0.2 && Math.abs(target.y - pts[0].y) < 0.2 &&
+        Math.abs(radiusTarget - radius) < 0.2 && speed < 0.15;
+      for (n = 1; n < NB; n++) {
+        if (Math.abs(pts[n - 1].x - pts[n].x) > 0.2 || Math.abs(pts[n - 1].y - pts[n].y) > 0.2) { settled = false; break; }
+      }
+
+      var hidden = !on && radius < 1;
+      if (hidden) layer.classList.remove('is-on');
+      if (!settled && !hidden) kick();
+      else if (hidden) speed = 0;
+    }
+
+    host.addEventListener('pointerenter', enter);
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', leave);
+    host.addEventListener('pointercancel', leave);
+    host.addEventListener('pointerdown', splash);
+    window.addEventListener('resize', function () { if (on) measure(); }, { passive: true });
+    window.addEventListener('scroll', function () { if (on) measure(); }, { passive: true });
   })();
 
   /* ============================================================
