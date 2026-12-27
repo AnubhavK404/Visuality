@@ -152,6 +152,7 @@
       '.flagship--hg .flagship__title',
       '.flagship--us .flagship__title',
       '.flagship__sub',
+      '.live__title',
       '.arch__title',
       '#servicesTitle',
       '#aboutTitle',
@@ -179,7 +180,7 @@
 
     /* ---- Body copy: "text generate" word-by-word fade on scroll ---- */
     var genSel = [
-      '.work__note', '.arch__head p', '.flagship__desc',
+      '.work__note', '.live__head p', '.arch__head p', '.flagship__desc',
       '.about__copy .lead', '.contact__side > p', '.manifesto__foot > p'
     ];
     genSel.forEach(function (sel) {
@@ -545,7 +546,7 @@
      ============================================================ */
   (function initCardGlow() {
     if (!fine) return;
-    $$('.arch__card').forEach(function (card) {
+    $$('.arch__card, .live__card').forEach(function (card) {
       var art = $('.arch__art', card);
       if (!art) return;
       card.addEventListener('pointerenter', function () { card.classList.add('is-glowing'); });

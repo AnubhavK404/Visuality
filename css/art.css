@@ -691,3 +691,401 @@
 
 /* Modal previews shouldn't rely on hover */
 .case__art .art { pointer-events: none; }
+
+/* ============================================================
+   LIVE WORK — hand-built scenes of the three shipped sites
+   (Himani Villa / Lord Shiva Dimension / Clinnklabs)
+   ============================================================ */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+.art--himani, .art--shiva, .art--clinnk { --bar-h: clamp(26px, 5.4cqh, 36px); }
+
+/* ---------- 05 — HIMANI VILLA (blush + forest, line-art Himalayas) ---------- */
+.art--himani {
+  background:
+    radial-gradient(80% 72% at 50% 30%, #fff8f5 0%, rgba(255, 248, 245, 0) 64%),
+    linear-gradient(168deg, #fceef1 0%, #f8e1e6 56%, #f2d0d9 100%);
+  color: #203228;
+}
+.art--himani .art__bar {
+  background: rgba(253, 239, 242, 0.78);
+  border-bottom-color: rgba(117, 63, 73, 0.16);
+  color: rgba(32, 50, 40, 0.7);
+}
+.art--himani .art__dots i:first-child { background: #753f49; }
+.art--himani .live__barlive { color: #8f2f3e; font-weight: 600; }
+.him-scene { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
+.him-sun { transform-box: fill-box; transform-origin: center; }
+.him-nav {
+  position: absolute; z-index: 3; top: calc(var(--bar-h) + 2.3cqh); left: 5%; right: 5%;
+  display: flex; justify-content: space-between; gap: 8px;
+  font-family: var(--font-s); font-weight: 600;
+  font-size: clamp(5.5px, 1.16cqw, 7px); line-height: 1;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(32, 50, 40, 0.74);
+}
+.him-mark {
+  position: absolute; z-index: 3; top: calc(var(--bar-h) + 1.2cqh); left: 0; right: 0;
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 600;
+  font-size: clamp(10px, 2.55cqw, 14px); line-height: 1;
+  letter-spacing: -0.005em; color: #1f3328;
+}
+.him-mark em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: #753f49; }
+.him-mark small {
+  display: block; margin-top: 0.42em;
+  font-family: var(--font-s); font-weight: 600; font-style: normal;
+  font-size: clamp(5px, 1.02cqw, 6.5px); line-height: 1;
+  letter-spacing: 0.2em; text-transform: uppercase; color: rgba(32, 50, 40, 0.66);
+}
+.him-title {
+  position: absolute; z-index: 3; top: 27.2%; left: 0; right: 0;
+  display: flex; justify-content: center; align-items: baseline; gap: 0.07em;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 600;
+  font-size: clamp(42px, 17cqw, 88px); line-height: 0.82;
+  letter-spacing: -0.026em; color: #1f3328; white-space: nowrap;
+  text-shadow: 0 0.03em 0.02em rgba(255, 250, 246, 0.55);
+}
+.him-title em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: 1.1em; line-height: 0.74; letter-spacing: -0.015em; color: #753f49;
+  text-shadow: none;
+}
+.him-tag {
+  position: absolute; z-index: 3; top: 55.4%; left: 0; right: 0;
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 500;
+  font-size: clamp(10.5px, 3.05cqw, 15px); line-height: 1.16;
+  letter-spacing: 0.002em; color: #203228;
+  text-shadow: 0 0 12px rgba(251, 235, 239, 0.96), 0 0 4px rgba(251, 235, 239, 0.92);
+}
+.him-cta {
+  position: absolute; z-index: 3; top: 73.6%; left: 0; right: 0;
+  width: fit-content; margin-inline: auto;
+  display: inline-flex; align-items: center; gap: 0.9cqw;
+  padding: clamp(6px, 2.1cqh, 9px) clamp(12px, 2.4cqw, 19px);
+  background: #1f3328; color: #fbe9ec; border-radius: 2px;
+  box-shadow: 0 clamp(4px, 0.9cqh, 7px) clamp(8px, 2cqh, 14px) rgba(12, 21, 16, 0.22);
+  font-family: var(--font-s); font-weight: 700;
+  font-size: clamp(6.5px, 1.45cqw, 9px); line-height: 1;
+  letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap;
+  transition: transform 0.55s var(--ease), background-color 0.3s ease, box-shadow 0.55s var(--ease);
+}
+.him-cta b { font-size: 1.18em; line-height: 1; color: #f0a9b7; transition: transform 0.45s var(--ease); }
+.him-foot {
+  position: absolute; z-index: 3; left: 5%; right: 5%; bottom: 3.4%;
+  display: flex; justify-content: space-between; gap: 8px;
+  font-family: var(--font-s); font-weight: 600;
+  font-size: clamp(5.5px, 1.16cqw, 7px); line-height: 1;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(32, 50, 40, 0.72);
+}
+
+/* ---------- 06 — LORD SHIVA DIMENSION (night mountain, gold, direct booking) ---------- */
+.art--shiva { background: #0b1624; color: #f6f0e2; }
+.art--shiva .art__bar {
+  background: rgba(7, 13, 21, 0.6);
+  border-bottom-color: rgba(244, 231, 195, 0.12);
+  color: rgba(244, 231, 195, 0.62);
+}
+.art--shiva .art__dots i:first-child { background: #c9a86b; }
+.art--shiva .live__barlive { color: #d8b26a; font-weight: 600; }
+.shiva-scene { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
+.shiva-scrim {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(78% 62% at 50% 44%, rgba(5, 11, 19, 0.46), transparent 72%),
+    linear-gradient(180deg, rgba(4, 9, 16, 0.5) 0%, rgba(4, 9, 16, 0.06) 32%, rgba(8, 9, 8, 0.14) 58%, rgba(8, 8, 7, 0.62) 100%);
+}
+.shiva-lights .shiva-bulb { animation: none; }
+.shiva-brand {
+  position: absolute; z-index: 4; top: calc(var(--bar-h) + 1.3cqh); left: 5%;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 600;
+  font-size: clamp(10px, 2.35cqw, 13px); line-height: 1; letter-spacing: 0.005em; color: #f6f0e2;
+}
+.shiva-brand small {
+  display: block; margin-top: 0.42em;
+  font-family: var(--font-s); font-weight: 600;
+  font-size: clamp(5px, 1.02cqw, 6.5px); line-height: 1;
+  letter-spacing: 0.24em; text-transform: uppercase; color: rgba(244, 231, 195, 0.68);
+}
+.shiva-book {
+  position: absolute; z-index: 4; top: calc(var(--bar-h) + 1.4cqh); right: 5%;
+  padding: clamp(4px, 1.4cqh, 6px) clamp(7px, 1.6cqw, 11px);
+  border: 1px solid rgba(201, 168, 107, 0.72); border-radius: 1px;
+  background: rgba(9, 16, 22, 0.35);
+  font-family: var(--font-s); font-weight: 700;
+  font-size: clamp(6px, 1.3cqw, 8px); line-height: 1;
+  letter-spacing: 0.22em; text-transform: uppercase; color: #e6cf99;
+}
+.shiva-eyebrow {
+  position: absolute; z-index: 4; top: 22.8%; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--font-s); font-weight: 600;
+  font-size: clamp(6px, 1.22cqw, 7.5px); line-height: 1;
+  letter-spacing: 0.26em; text-transform: uppercase; color: #d6b26c;
+}
+.shiva-title {
+  position: absolute; z-index: 4; top: 27.6%; left: 0; right: 0;
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 500;
+  font-size: clamp(24px, 8.7cqw, 42px); line-height: 0.98; letter-spacing: -0.008em;
+  color: #f7f1e4; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+.shiva-title span { display: block; }
+.shiva-title em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: 1.13em; letter-spacing: -0.01em; color: #c9a86b; padding-right: 0.05em;
+}
+.shiva-sub {
+  position: absolute; z-index: 4; top: 61.2%; left: 0; right: 0; text-align: center;
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(10px, 2.85cqw, 14px); line-height: 1.1;
+  color: rgba(246, 240, 226, 0.88); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+.shiva-cta-row {
+  position: absolute; z-index: 4; top: 70.4%; left: 0; right: 0;
+  display: flex; justify-content: center; align-items: center; gap: clamp(8px, 1.8cqw, 14px);
+}
+.shiva-cta {
+  display: inline-flex; align-items: center; gap: 0.8cqw;
+  padding: clamp(5px, 2cqh, 8px) clamp(10px, 2.2cqw, 17px);
+  background: linear-gradient(180deg, #cbae6e 0%, #b49656 100%); color: #17130d;
+  border-radius: 1px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 240, 200, 0.4);
+  font-family: var(--font-s); font-weight: 700;
+  font-size: clamp(6.5px, 1.42cqw, 8.5px); line-height: 1;
+  letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+  transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease), filter 0.3s ease;
+}
+.shiva-cta b { font-size: 1.2em; line-height: 1; transition: transform 0.45s var(--ease); }
+.shiva-more {
+  font-family: var(--font-s); font-weight: 600;
+  font-size: clamp(6px, 1.25cqw, 7.5px); line-height: 1;
+  letter-spacing: 0.18em; text-transform: uppercase; color: rgba(246, 240, 226, 0.8);
+  border-bottom: 1px solid rgba(246, 240, 226, 0.35); padding-bottom: 2px; white-space: nowrap;
+}
+.shiva-foot {
+  position: absolute; z-index: 4; left: 5%; right: 5%; bottom: 3.4%;
+  display: flex; justify-content: space-between; gap: 8px;
+  font-family: var(--font-s); font-weight: 600;
+  font-size: clamp(5.5px, 1.16cqw, 7px); line-height: 1;
+  letter-spacing: 0.16em; text-transform: uppercase; color: rgba(240, 229, 205, 0.62);
+}
+
+/* ---------- 07 — CLINNKLABS (cream + ink + cobalt, 3D arch sculpture) ---------- */
+.art--clinnk {
+  background:
+    radial-gradient(64% 80% at 82% 70%, rgba(233, 183, 160, 0.36), transparent 66%),
+    linear-gradient(155deg, #f8f5ee 0%, #f1ecdf 58%, #ebe3d2 100%);
+  color: #161512;
+}
+.art--clinnk .art__bar {
+  background: rgba(248, 245, 238, 0.86);
+  border-bottom-color: rgba(22, 21, 18, 0.12);
+  color: rgba(22, 21, 18, 0.62);
+}
+.art--clinnk .art__dots i:first-child { background: #2440f0; }
+.art--clinnk .live__barlive { color: #2440f0; font-weight: 600; }
+.clinnk-grid {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(22, 21, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 21, 18, 0.06) 1px, transparent 1px);
+  background-size: clamp(16px, 4.4cqw, 24px) clamp(16px, 4.4cqw, 24px);
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(78% 94% at 80% 62%, #000 0%, rgba(0, 0, 0, 0.42) 52%, transparent 84%);
+  mask-image: radial-gradient(78% 94% at 80% 62%, #000 0%, rgba(0, 0, 0, 0.42) 52%, transparent 84%);
+}
+.clinnk-nav {
+  position: absolute; z-index: 5; top: calc(var(--bar-h) + 1.4cqh); left: 5%; right: 5%;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.clinnk-logo {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  font-family: 'Archivo', var(--font-s); font-weight: 800;
+  font-size: clamp(10px, 2.35cqw, 13px); line-height: 1; letter-spacing: -0.03em; color: #161512;
+  white-space: nowrap;
+}
+.clinnk-logo i { font-style: normal; font-size: 1.08em; line-height: 1; color: #2440f0; }
+.clinnk-navm {
+  font-family: 'Archivo', var(--font-s); font-weight: 500;
+  font-size: clamp(6px, 1.26cqw, 7.5px); line-height: 1; letter-spacing: 0.01em;
+  color: rgba(22, 21, 18, 0.66); white-space: nowrap;
+}
+.clinnk-pill {
+  padding: clamp(4px, 1.5cqh, 6px) clamp(8px, 1.7cqw, 12px);
+  background: #161512; color: #f6f3ec; border-radius: 99px;
+  font-family: 'Archivo', var(--font-s); font-weight: 600;
+  font-size: clamp(6px, 1.24cqw, 7.5px); line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
+}
+.clinnk-copy { position: absolute; z-index: 4; top: 25.4%; left: 5%; width: 58%; }
+.clinnk-eyebrow {
+  display: block;
+  font-family: 'Archivo', var(--font-s); font-weight: 600;
+  font-size: clamp(6px, 1.3cqw, 7.5px); line-height: 1; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(22, 21, 18, 0.58);
+}
+.clinnk-h {
+  margin-top: clamp(4px, 1.7cqh, 7px);
+  font-family: 'Archivo', var(--font-s); font-weight: 800;
+  font-size: clamp(29px, 10.2cqw, 50px); line-height: 0.88; letter-spacing: -0.045em;
+  color: #161512; white-space: nowrap;
+}
+.clinnk-h em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: 1.16em; letter-spacing: -0.015em; color: #2440f0; padding-right: 0.02em;
+}
+.clinnk-h i {
+  display: inline-block; position: relative; top: -1.02em; margin-left: 0.08em;
+  font-style: normal; font-family: 'Archivo', var(--font-s); font-weight: 700;
+  font-size: 0.5em; line-height: 1; color: #2440f0;
+  transition: transform 0.65s var(--ease);
+}
+.clinnk-copy p {
+  margin-top: clamp(6px, 2cqh, 9px); max-width: 90%;
+  font-family: 'Archivo', var(--font-s); font-weight: 500;
+  font-size: clamp(7.5px, 2.05cqw, 10px); line-height: 1.42; letter-spacing: -0.005em;
+  color: rgba(22, 21, 18, 0.66);
+}
+.clinnk-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(4px, 1.1cqw, 7px); margin-top: clamp(6px, 2.1cqh, 9px); }
+.clinnk-cta {
+  display: inline-flex; align-items: center;
+  padding: clamp(4px, 1.6cqh, 6px) clamp(8px, 1.8cqw, 12px);
+  border: 1px solid rgba(22, 21, 18, 0.28); border-radius: 99px;
+  font-family: 'Archivo', var(--font-s); font-weight: 600;
+  font-size: clamp(6px, 1.42cqw, 8px); line-height: 1; letter-spacing: 0.01em;
+  color: #161512; white-space: nowrap;
+}
+.clinnk-cta--ink { background: #161512; border-color: #161512; color: #f6f3ec; }
+.clinnk-scene { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.clinnk-orbit {
+  position: absolute; top: 31.5%; right: 2.5%; width: 32cqw; height: 35%;
+  border: 1px dashed rgba(22, 21, 18, 0.24); border-radius: 50%;
+  transform: rotate(-19deg);
+  transition: transform 0.7s var(--ease);
+}
+.clinnk-orbit::after {
+  content: ''; position: absolute; inset: 13%;
+  border: 1px solid rgba(22, 21, 18, 0.08); border-radius: 50%;
+}
+.clinnk-stamp {
+  position: absolute; z-index: 2; top: 26.5%; right: 29%; width: 13.4cqw; aspect-ratio: 1;
+  display: grid; place-items: center; color: rgba(22, 21, 18, 0.64);
+  transition: transform 0.6s var(--ease);
+}
+.clinnk-stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.clinnk-stamp text {
+  font-family: var(--font-m); font-weight: 600; font-size: 8.4px;
+  letter-spacing: 0.9px; fill: currentColor; text-transform: uppercase;
+}
+.clinnk-stamp b {
+  font-family: 'Archivo', var(--font-s); font-weight: 700;
+  font-size: 2.7cqw; line-height: 1; color: #2440f0;
+}
+.clinnk-sphere { position: absolute; display: block; border-radius: 50%; transition: transform 0.65s var(--ease); }
+.clinnk-sphere--gold {
+  z-index: 1; top: 38%; right: 25.5%; width: 7.4cqw; aspect-ratio: 1;
+  background: radial-gradient(circle at 32% 27%, #fff5cf 0%, #f4d06f 20%, #d9a441 50%, #a17127 78%, #6b4611 100%);
+  box-shadow: inset -0.45cqw -0.6cqw 1.1cqw rgba(55, 32, 0, 0.45), 0.5cqw 0.9cqw 1.4cqw rgba(22, 21, 18, 0.22);
+}
+.clinnk-sphere--chrome {
+  z-index: 4; top: 51%; right: 6.5%; width: 8.4cqw; aspect-ratio: 1;
+  background: radial-gradient(circle at 33% 25%, #ffffff 0%, #f0f0f2 12%, #a8abb2 34%, #575a63 56%, #d6d8dd 72%, #7b7e87 86%, #2a2c33 100%);
+  box-shadow: 0.55cqw 0.95cqw 1.6cqw rgba(22, 21, 18, 0.28), inset -0.5cqw -0.7cqw 1.3cqw rgba(0, 0, 0, 0.45);
+}
+.clinnk-sphere--chrome::after {
+  content: ''; position: absolute; left: 24%; top: 16%; width: 22%; height: 16%;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.9); filter: blur(0.15cqw); transform: rotate(-28deg);
+}
+.clinnk-sphere--glass {
+  z-index: 2; right: 38%; bottom: 18.5%; width: 4.5cqw; aspect-ratio: 1;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.42) 34%, rgba(186, 195, 214, 0.4) 62%, rgba(110, 122, 148, 0.52) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0.35cqw 0.65cqw 1cqw rgba(22, 21, 18, 0.16), inset -0.35cqw -0.45cqw 0.8cqw rgba(255, 255, 255, 0.72);
+}
+.clinnk-sphere--blue {
+  z-index: 5; right: 6.5%; bottom: 11.8%; width: 3.9cqw; aspect-ratio: 1;
+  background: radial-gradient(circle at 34% 28%, #a7b6ff 0%, #5a76ff 22%, #2440f0 56%, #142591 100%);
+  box-shadow: 0.3cqw 0.55cqw 0.9cqw rgba(22, 21, 18, 0.28), inset -0.3cqw -0.4cqw 0.7cqw rgba(4, 12, 80, 0.55);
+}
+.clinnk-arch {
+  position: absolute; z-index: 3; top: 36.4%; right: 16.5%;
+  width: 11.4cqw; height: 21.3cqw;
+  border-radius: 5.6cqw 5.6cqw 0 0;
+  background: linear-gradient(122deg, #6a82ff 0%, #3350f7 28%, #2440f0 55%, #1a31cf 100%);
+  box-shadow:
+    0.75cqw 0.75cqw 0 #1c33cf,
+    1.45cqw 1.45cqw 0 #15279f,
+    1.95cqw 1.95cqw 0 #0f1c78,
+    1.2cqw 1.8cqw 2.4cqw rgba(22, 30, 80, 0.32);
+  transition: transform 0.65s var(--ease);
+}
+.clinnk-arch::before {
+  content: ''; position: absolute; left: 2.45cqw; right: 2.45cqw; top: 2.45cqw; bottom: 0;
+  border-radius: 3.3cqw 3.3cqw 0 0;
+  background: linear-gradient(180deg, #cfc9ba 0%, #f0ece0 46%, #f6f3ec 100%);
+  box-shadow: inset 0.35cqw 0.55cqw 0.9cqw rgba(22, 21, 18, 0.34), inset 0 -0.4cqw 0.5cqw rgba(255, 255, 255, 0.55);
+}
+.clinnk-cyl {
+  position: absolute; z-index: 5; right: 19%; bottom: 10.5%;
+  width: 9.6cqw; height: 4.3cqw; border-radius: 2.2cqw;
+  background: linear-gradient(180deg, #ffe49a 0%, #efbf5c 32%, #c28f38 74%, #825a1d 100%);
+  box-shadow: 0.45cqw 0.75cqw 1.2cqw rgba(22, 21, 18, 0.26), inset 0 0.25cqw 0.2cqw rgba(255, 247, 214, 0.55);
+  transform: rotate(32deg);
+  transition: transform 0.65s var(--ease);
+}
+.clinnk-cyl::after {
+  content: ''; position: absolute; right: -0.1cqw; top: 0; bottom: 0; width: 1.7cqw;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f7d47c 0%, #c9963b 48%, #7c571c 100%);
+  box-shadow: inset 0.25cqw 0 0.35cqw rgba(64, 40, 6, 0.5);
+}
+.clinnk-chip {
+  position: absolute; z-index: 6;
+  display: inline-flex; align-items: center; gap: 0.7cqw;
+  padding: clamp(4px, 1.6cqh, 6px) clamp(7px, 1.7cqw, 11px) clamp(4px, 1.6cqh, 6px) clamp(6px, 1.4cqw, 9px);
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid rgba(22, 21, 18, 0.08); border-radius: 99px;
+  box-shadow: 0 0.6cqw 1.6cqw rgba(22, 21, 18, 0.14);
+  font-family: 'Archivo', var(--font-s); font-weight: 600;
+  font-size: clamp(6px, 1.42cqw, 8px); line-height: 1; letter-spacing: 0.005em; color: #161512;
+  white-space: nowrap;
+  transition: transform 0.6s var(--ease);
+}
+.clinnk-chip i { width: 1.45cqw; height: 1.45cqw; min-width: 5px; min-height: 5px; border-radius: 50%; display: block; }
+.clinnk-chip--a { top: 25.2%; right: 2.5%; }
+.clinnk-chip--a i { background: #2440f0; }
+.clinnk-chip--b { bottom: 10%; right: 33%; }
+.clinnk-chip--b i { background: #c9963b; }
+.clinnk-spark {
+  position: absolute; z-index: 6; font-style: normal; line-height: 1;
+  font-family: 'Archivo', var(--font-s); font-weight: 700;
+  color: #c9963b; font-size: clamp(7px, 1.9cqw, 11px);
+  transition: transform 0.6s var(--ease), opacity 0.4s ease;
+}
+.clinnk-spark--a { top: 24.2%; right: 42%; }
+.clinnk-spark--b { top: 58.5%; right: 3%; color: #161512; font-size: clamp(6px, 1.4cqw, 8px); }
+.clinnk-spark--c { top: 54%; right: 26.5%; color: #2440f0; font-size: clamp(8px, 2.2cqw, 13px); font-weight: 500; }
+.clinnk-foot {
+  position: absolute; z-index: 5; left: 5%; right: 5%; bottom: 3.4%;
+  display: flex; justify-content: space-between; gap: 8px;
+  font-family: 'Archivo', var(--font-s); font-weight: 600;
+  font-size: clamp(5.5px, 1.16cqw, 7px); line-height: 1;
+  letter-spacing: 0.18em; text-transform: uppercase; color: rgba(22, 21, 18, 0.56);
+}
+
+/* Narrow cards (tablet 3-up, small laptops, phones): keep text clear of the
+   sculpture by dropping the second chip and re-spacing the Shiva lockup. */
+@container (max-width: 389px) {
+  .art--clinnk .clinnk-chip--b { display: none; }
+  .art--shiva .shiva-eyebrow { top: 25%; }
+  .art--shiva .shiva-title { top: 30.4%; }
+  .art--shiva .shiva-sub { top: 63.4%; }
+  .art--shiva .shiva-cta-row { top: 72.4%; }
+}

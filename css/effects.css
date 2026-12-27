@@ -83,7 +83,8 @@
   opacity: 0;
   transition: opacity 0.35s ease;
 }
-.arch__card.is-glowing .arch__art::after { opacity: 1; }
+.arch__card.is-glowing .arch__art::after,
+.live__card.is-glowing .arch__art::after { opacity: 1; }
 
 /* ---------- 5. Liquid cursor reveal (hero poster) ----------
    One clipped paint layer carries the hidden world, its glossy
@@ -358,4 +359,132 @@
   .arch__card:hover .tarmac__barcode,
   .arch__card:hover .night__route,
   .arch__card:hover .nacht__route { animation: none !important; }
+}
+
+/* ============================================================
+   8. Live work cards — each shipped site reawakens under the pointer
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .live__card .him-sun, .live__card .him-ridge, .live__card .him-pines, .live__card .him-leaves,
+  .live__card .him-title, .live__card .him-cta, .live__card .him-cta b,
+  .live__card .shiva-peak, .live__card .shiva-ridge, .live__card .shiva-cottage, .live__card .shiva-pines,
+  .live__card .shiva-title, .live__card .shiva-flame, .live__card .shiva-cta, .live__card .shiva-cta b,
+  .live__card .clinnk-arch, .live__card .clinnk-sphere, .live__card .clinnk-chip,
+  .live__card .clinnk-cyl, .live__card .clinnk-orbit,
+  .live__card .clinnk-h i, .live__card .clinnk-spark { will-change: transform; }
+
+  /* --- HIMANI VILLA: sun turns, ridges drift, pines lean, CTA lifts --- */
+  .him-sun, .him-ridge, .him-pines, .him-leaves, .him-title { transition: transform 0.75s var(--ease); }
+  .live__card:hover .him-sun, .live__card:focus-within .him-sun { animation: live-spin 34s linear infinite; }
+  .live__card:hover .him-ridge--far, .live__card:focus-within .him-ridge--far {
+    transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 3px), 0);
+  }
+  .live__card:hover .him-ridge--near, .live__card:focus-within .him-ridge--near {
+    transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 5px), 0);
+  }
+  .live__card:hover .him-pines, .live__card:focus-within .him-pines {
+    transform: translate3d(calc(var(--px, 0) * 20px), calc(var(--py, 0) * 6px), 0);
+  }
+  .live__card:hover .him-leaves, .live__card:focus-within .him-leaves {
+    transform: translate3d(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -6px), 0);
+  }
+  .live__card:hover .him-title, .live__card:focus-within .him-title {
+    transform: translate3d(calc(var(--px, 0) * -5px), calc(var(--py, 0) * -3px), 0);
+  }
+  .live__card:hover .him-cta, .live__card:focus-within .him-cta {
+    background: #2a4637;
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 0.9cqw 2.2cqw rgba(12, 21, 16, 0.32);
+  }
+  .live__card:hover .him-cta b, .live__card:focus-within .him-cta b { transform: translateX(4px); }
+
+  /* --- LORD SHIVA DIMENSION: bulbs twinkle, bonfire flickers, hills slide --- */
+  .shiva-peak, .shiva-ridge, .shiva-cottage, .shiva-pines, .shiva-title { transition: transform 0.8s var(--ease); }
+  .live__card:hover .shiva-peak, .live__card:focus-within .shiva-peak {
+    transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -3px), 0);
+  }
+  .live__card:hover .shiva-ridge--mid, .live__card:focus-within .shiva-ridge--mid {
+    transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 4px), 0);
+  }
+  .live__card:hover .shiva-ridge--near, .live__card:focus-within .shiva-ridge--near {
+    transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 6px), 0);
+  }
+  .live__card:hover .shiva-cottage, .live__card:focus-within .shiva-cottage {
+    transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 4px), 0);
+  }
+  .live__card:hover .shiva-pines, .live__card:focus-within .shiva-pines {
+    transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -4px), 0);
+  }
+  .live__card:hover .shiva-title, .live__card:focus-within .shiva-title {
+    transform: translate3d(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -3px), 0);
+  }
+  .live__card:hover .shiva-lights .shiva-bulb,
+  .live__card:focus-within .shiva-lights .shiva-bulb {
+    animation: live-twinkle 1.5s ease-in-out infinite;
+  }
+  .shiva-lights .shiva-bulb:nth-of-type(2n) { animation-delay: 0.38s; }
+  .shiva-lights .shiva-bulb:nth-of-type(3n) { animation-delay: 0.72s; }
+  .shiva-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+  .live__card:hover .shiva-flame, .live__card:focus-within .shiva-flame {
+    animation: live-fire 0.9s ease-in-out infinite alternate;
+  }
+  .live__card:hover .shiva-ember, .live__card:focus-within .shiva-ember {
+    animation: live-ember 1.8s ease-in-out infinite;
+  }
+  .live__card:hover .shiva-cta, .live__card:focus-within .shiva-cta {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.48), 0 0 18px rgba(201, 168, 107, 0.35), inset 0 1px 0 rgba(255, 240, 200, 0.45);
+  }
+  .live__card:hover .shiva-cta b, .live__card:focus-within .shiva-cta b { transform: translateX(4px); }
+
+  /* --- CLINNKLABS: arch steps forward, spheres orbit, chips drift, stamp spins --- */
+  .live__card:hover .clinnk-arch, .live__card:focus-within .clinnk-arch {
+    transform: translate3d(calc(var(--px, 0) * -7px), calc(var(--py, 0) * -5px - 4px), 0) rotate(-1.4deg);
+  }
+  .live__card:hover .clinnk-orbit, .live__card:focus-within .clinnk-orbit {
+    transform: rotate(-14deg) scale(1.04);
+  }
+  .live__card:hover .clinnk-sphere--gold, .live__card:focus-within .clinnk-sphere--gold {
+    transform: translate3d(calc(var(--px, 0) * 13px), calc(var(--py, 0) * 9px - 6px), 0);
+  }
+  .live__card:hover .clinnk-sphere--chrome, .live__card:focus-within .clinnk-sphere--chrome {
+    transform: translate3d(calc(var(--px, 0) * -11px), calc(var(--py, 0) * -8px + 5px), 0);
+  }
+  .live__card:hover .clinnk-sphere--glass, .live__card:focus-within .clinnk-sphere--glass {
+    transform: translate3d(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 6px - 5px), 0);
+  }
+  .live__card:hover .clinnk-sphere--blue, .live__card:focus-within .clinnk-sphere--blue {
+    transform: translate3d(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 4px - 4px), 0);
+  }
+  .live__card:hover .clinnk-chip--a, .live__card:focus-within .clinnk-chip--a {
+    transform: translate3d(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -7px - 4px), 0);
+  }
+  .live__card:hover .clinnk-chip--b, .live__card:focus-within .clinnk-chip--b {
+    transform: translate3d(calc(var(--px, 0) * 9px), calc(var(--py, 0) * 6px - 4px), 0);
+  }
+  .live__card:hover .clinnk-cyl, .live__card:focus-within .clinnk-cyl {
+    transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px - 3px), 0) rotate(35deg);
+  }
+  .live__card:hover .clinnk-stamp svg, .live__card:focus-within .clinnk-stamp svg {
+    animation: live-spin 18s linear infinite;
+  }
+  .live__card:hover .clinnk-h i, .live__card:focus-within .clinnk-h i {
+    transform: rotate(90deg) scale(1.12);
+  }
+  .live__card:hover .clinnk-spark, .live__card:focus-within .clinnk-spark {
+    animation: live-spark 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes live-spin { to { transform: rotate(360deg); } }
+@keyframes live-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes live-fire {
+  0% { transform: scale(1, 1) rotate(-1.5deg); }
+  50% { transform: scale(1.06, 1.12) rotate(1.5deg); }
+  100% { transform: scale(0.97, 0.94) rotate(-1deg); }
+}
+@keyframes live-ember { 50% { opacity: 0.45; } }
+@keyframes live-spark {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.45; transform: scale(0.72) rotate(25deg); }
 }

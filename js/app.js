@@ -173,7 +173,7 @@
   }
 
   /* ---------------- 6. Work archive (flagships live in js/projects.js) ---------------- */
-  var archiveCards = $$('.arch__card');
+  var archiveCards = $$('.arch__card, .live__card');
   var archiveArt = { tarmac: 'tarmac', nightshift: 'night', flux: 'flux', nachtlinie: 'nacht' };
 
   /* ---------------- 7. Manifesto word fill ---------------- */
